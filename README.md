@@ -20,6 +20,14 @@ Les réponses sont associées à un identifiant de tâche et à un code animal.
 
 L'application s'inscrit également dans une démarche d'enquête commune permettant aux participants de réaliser les différents exercices du Vademecum et de suivre leur progression.
 
+### Accéder à l'application
+
+**Application en ligne :**
+
+https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html
+
+L'application est accessible aux étudiants et aux enseignants disposant d'un compte sur l'instance Omeka S commune et des permissions nécessaires.
+
 ## 2. Méthode
 
 1. Le participant se connecte à l'application.
@@ -29,7 +37,7 @@ L'application s'inscrit également dans une démarche d'enquête commune permett
 5. Il transmet une invitation sécurisée à son partenaire.
 6. Le partenaire attribue un code animal distinct à chaque modèle.
 7. Le partenaire transmet les instructions et les éventuels documents associés aux modèles.
-8. Pour chaque modèle, seule la première réponse est collectée.
+8. Pour chaque tâche et chaque modèle, seule la première réponse est collectée.
 9. Chaque réponse est enregistrée dans Omeka S avec l'identifiant de la tâche et le code animal correspondant.
 10. Le participant consulte les réponses anonymisées sans connaître l'identité réelle des modèles.
 11. Les résultats sont destinés à être exploités dans l'Exercice 09 — Judgment Day.
@@ -72,7 +80,7 @@ Les quatre tâches de test suivantes ont été créées et sélectionnées :
 
 La sélection et l'enregistrement des quatre modèles et des quatre tâches ont été vérifiés.
 
-Les données de démonstration des premières versions du projet ne constituent pas les 16 réponses attendues dans une enquête réelle.
+Les données de démonstration utilisées lors des premières phases du développement ne constituent pas les 16 réponses attendues dans une enquête réelle.
 
 ### Suivi de la progression
 
@@ -168,7 +176,7 @@ L'Exercice 08 est associé aux exercices suivants :
 
 | Exercice | Relation avec l'Exercice 08 |
 |---|---|
-| Exercice 07a — Writing Guidelines | Récupération des tâches et des consignes |
+| Exercice 07a | Récupération des tâches et des consignes |
 | Exercice 07b — Choosing the Models | Sélection des modèles à évaluer |
 | Exercice 09 — Judgment Day | Évaluation des réponses anonymisées |
 | Exercice 10a | Continuité de l'enquête et exploitation des résultats |
@@ -185,7 +193,18 @@ L'application propose une interface bilingue en français et en anglais, adapté
 
 Le fichier `response.html`, hébergé sur GitHub Pages, constitue le point d'entrée public de l'application.
 
-Il permet d'accéder à l'application PHP hébergée sur Alwaysdata et de transmettre les paramètres de l'enquête et de la langue.
+Cette page présente :
+
+- Les objectifs de l'Exercice 08.
+- Le principe de l'évaluation à l'aveugle.
+- Les quatre codes animaux.
+- Le déroulement de l'exercice.
+- Les instructions de connexion à Omeka S.
+- L'intégration dans l'enquête commune.
+- Un bouton d'accès à l'application.
+- Un sélecteur de langue français et anglais.
+
+Elle permet d'accéder à l'application PHP hébergée sur Alwaysdata et de transmettre les paramètres de l'enquête et de la langue.
 
 ### 6.2. Tableau de bord
 
@@ -200,6 +219,7 @@ Le tableau de bord permet :
 - D'accéder à l'espace partenaire.
 - De consulter les réponses anonymisées.
 - De suivre la progression de la collecte.
+- De consulter les autres exercices de l'enquête.
 
 ### 6.3. Gestion des modèles
 
@@ -221,7 +241,7 @@ Cette interface permet :
 - De renseigner son identifiant, son titre et ses instructions.
 - D'associer des documents complémentaires.
 - De sélectionner quatre tâches pour une enquête.
-- De transmettre les consignes au partenaire.
+- De mettre les consignes à disposition du partenaire.
 
 ### 6.5. Espace partenaire
 
@@ -298,7 +318,7 @@ Les données manipulées comprennent notamment :
 - Les réponses.
 - Les passations.
 
-Les réponses sont enregistrées dans Omeka S en utilisant le vocabulaire et les modèles de ressources communs.
+Les réponses sont destinées à être enregistrées directement dans Omeka S en utilisant le vocabulaire et les modèles de ressources communs.
 
 ### Interopérabilité entre les exercices
 
@@ -325,18 +345,27 @@ https://omeka.org/s/docs/developer/api/
 
 Les opérations CRUD ont été implémentées et testées lors de la phase de développement locale, puis adaptées à l'instance Omeka S commune.
 
+Dans la version actuelle, ces opérations sont intégrées au processus de collecte et d'anonymisation des réponses.
+
 | Opération | Fonctionnalité |
 |---|---|
-| Create | Enregistrer une nouvelle réponse |
+| Create | Enregistrer une nouvelle réponse dans Omeka S |
 | Read | Consulter les réponses enregistrées |
 | Update | Modifier une réponse autorisée |
 | Delete | Supprimer une réponse autorisée |
 
-Dans la nouvelle version, les opérations CRUD sont intégrées au processus de collecte de l'enquête.
+### Répartition des droits
 
-Le partenaire autorisé dispose des fonctionnalités nécessaires à l'enregistrement, à la modification et à la suppression de ses réponses.
+| Opération | Participant | Partenaire autorisé |
+|---|---|---|
+| Create | Non | Oui |
+| Read | Oui | Oui |
+| Update | Non | Oui |
+| Delete | Non | Oui |
 
-Le participant consulte les réponses anonymisées en lecture seule.
+Cette répartition permet de préserver le principe d'évaluation à l'aveugle.
+
+Le partenaire est chargé de collecter et d'enregistrer les réponses, tandis que le participant consulte les résultats anonymisés.
 
 Les vérifications portent notamment sur :
 
@@ -348,15 +377,37 @@ Les vérifications portent notamment sur :
 - L'appartenance de la réponse à l'enquête.
 - La prévention des doublons.
 
-Les réponses sont enregistrées directement dans Omeka S et non uniquement dans un fichier JSON ou dans la mémoire du navigateur.
+Les opérations CRUD utilisent l'API REST Omeka S et ne reposent pas sur des modifications fictives en mémoire du navigateur.
 
-Le scénario complet du CRUD de la V2 avec deux comptes distincts reste à valider.
+### Procédure de test du CRUD
+
+1. Se connecter avec un compte Omeka S.
+2. Créer une enquête de test.
+3. Sélectionner quatre modèles et quatre tâches.
+4. Générer une invitation partenaire.
+5. Rejoindre l'enquête depuis un deuxième compte Omeka S.
+6. Attribuer les codes animaux aux modèles.
+7. Enregistrer une réponse de test.
+8. Consulter la réponse enregistrée.
+9. Modifier son contenu depuis l'espace partenaire.
+10. Vérifier la prise en compte de la modification.
+11. Supprimer uniquement la réponse de test créée.
+12. Vérifier sa disparition et l'actualisation de la progression.
+
+Les opérations CRUD ont été testées avec succès dans les précédentes phases de développement, notamment avec l'instance Omeka S commune depuis le compte de développement.
+
+Le scénario complet avec deux comptes distincts reste à valider dans la version actuelle.
 
 ## 9. Authentification et sécurité
 
 ### Authentification
 
-L'application utilise une authentification fondée sur les identifiants API personnels d'Omeka S.
+L'application utilise une authentification fondée sur les clés API personnelles d'Omeka S.
+
+Chaque utilisateur peut accéder à l'application avec ses propres identifiants :
+
+- Key Identity : identifiant de clé API.
+- Key Credential : clé secrète API.
 
 Après authentification, le participant est identifié et peut accéder à ses enquêtes.
 
@@ -366,6 +417,21 @@ La gestion des participants s'appuie notamment sur les propriétés :
 - `foaf:accountServiceHomepage`
 
 Cette approche suit le principe d'identification des participants dans l'instance commune.
+
+### Comment obtenir ses clés API ?
+
+1. Se connecter à l'instance Omeka S commune :
+
+   https://humanum-p8.fr/omk_artificialinquiries/admin
+
+2. Accéder à son profil utilisateur.
+3. Ouvrir la rubrique des clés API, si les permissions du compte le permettent.
+4. Utiliser ses propres clés API ou en générer de nouvelles.
+5. Accéder à l'application Gathering Evidence.
+6. Renseigner les deux clés dans le formulaire de connexion.
+7. Accéder au tableau de bord.
+
+L'authentification a été vérifiée avec succès après la publication de l'application sur Alwaysdata, depuis le compte de développement.
 
 ### Gestion des droits
 
@@ -390,9 +456,11 @@ L'application utilise notamment :
 - Une configuration privée située hors du dossier web public.
 - Une communication avec le backend via HTTPS.
 
+Les anciens fichiers de test et les anciennes routes d'administration ont été retirés du dossier web public et conservés dans un espace de sauvegarde privé.
+
 Les mots de passe, les clés API, les fichiers de configuration privés et les données confidentielles d'anonymisation ne doivent pas être publiés sur GitHub.
 
-Les méthodes d'authentification CAS, GitHub et Google ne sont pas encore implémentées dans cette version.
+Les méthodes d'authentification CAS, GitHub et Google ne sont pas encore implémentées.
 
 ## 10. Publication sur GitHub Pages et Alwaysdata
 
@@ -404,9 +472,15 @@ https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html
 
 ### Backend PHP
 
-Le backend de la nouvelle version est hébergé sur Alwaysdata :
+L'application PHP est hébergée sur Alwaysdata.
 
-https://maroua-artinq8.alwaysdata.net/api-v2/
+Accès direct au tableau de bord :
+
+https://maroua-artinq8.alwaysdata.net/api-v2/dashboard.php
+
+Accès direct au formulaire de connexion :
+
+https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php
 
 ### Architecture de publication
 
@@ -423,19 +497,38 @@ GitHub Pages héberge la page d'accès à l'application, tandis qu'Alwaysdata as
 
 Cette architecture permet de dépasser les limitations de l'hébergement statique de GitHub Pages et de réaliser des opérations distantes sur Omeka S.
 
-Contrairement à la première version, la nouvelle application utilise directement les données de l'instance Omeka S commune.
+Contrairement à la première version, l'application actuelle utilise directement les données de l'instance Omeka S commune.
 
-Le fichier `responses.json` est conservé comme trace de la première version de démonstration. Il ne constitue plus la source principale des réponses dans la V2.
+Le fichier `responses.json` est conservé comme trace de la première version de démonstration. Il ne constitue plus la source principale des réponses.
 
-La V2 est actuellement déployée sur Alwaysdata. La suppression de la protection temporaire de test et l'ouverture publique définitive constituent les dernières étapes de publication.
+### État de la publication
+
+L'application est déployée sur Alwaysdata et accessible publiquement depuis GitHub Pages depuis le 30 novembre 2026.
+
+La protection temporaire utilisée pendant le développement a été retirée.
+
+Les vérifications suivantes ont été effectuées après la publication :
+
+- Accessibilité de la page publique GitHub Pages.
+- Redirection vers l'application hébergée sur Alwaysdata.
+- Affichage du formulaire de connexion Omeka S.
+- Authentification avec les clés API personnelles du compte de développement.
+- Accès au tableau de bord.
+- Conservation de l'enquête existante.
+- Déconnexion.
+- Vérification syntaxique des 14 fichiers PHP déployés.
+
+L'accès à la page publique ne nécessite aucun mot de passe supplémentaire. Les fonctionnalités de gestion restent soumises à l'authentification Omeka S et aux permissions de l'utilisateur.
 
 ## 11. Exécution locale et utilisation en ligne
 
 ### Utilisation en ligne
 
+Aucune installation locale n'est nécessaire pour accéder à l'application publiée.
+
 1. Accéder à la page GitHub Pages de l'Exercice 08.
-2. Ouvrir l'application.
-3. Se connecter avec son compte Omeka S à l'aide de ses identifiants API personnels.
+2. Cliquer sur « Accéder à l'application ».
+3. Se connecter avec ses identifiants API personnels Omeka S.
 4. Créer ou sélectionner une enquête.
 5. Sélectionner les quatre modèles.
 6. Sélectionner les quatre tâches.
@@ -460,7 +553,7 @@ L'adresse utilisée lors du développement initial était :
 
 `http://localhost/omeka-s/artificial-inquiries/response.html`
 
-L'exécution locale de la V2 nécessite également PHP, les extensions cURL et PDO SQLite, ainsi qu'une configuration privée adaptée à l'environnement utilisé.
+L'exécution locale de l'application actuelle nécessite également PHP, les extensions cURL et PDO SQLite, ainsi qu'une configuration privée adaptée à l'environnement utilisé.
 
 ## 12. Formulaire de l'exercice
 
@@ -512,7 +605,9 @@ Les fichiers de configuration privés et la base SQLite contenant les correspond
 - Création des modèles de ressources Omeka S.
 - Intégration à l'instance Omeka S commune.
 - Déploiement du backend PHP sur Alwaysdata.
-- Authentification avec les identifiants API Omeka S.
+- Publication de la page d'accès sur GitHub Pages.
+- Ouverture publique de l'application.
+- Authentification avec les clés API personnelles Omeka S.
 - Identification et gestion des participants.
 - Création et sélection des enquêtes.
 - Consultation et sélection des quatre modèles.
@@ -528,6 +623,7 @@ Les fichiers de configuration privés et la base SQLite contenant les correspond
 - Transmission de l'enquête et de la langue dans les URL.
 - Interface bilingue français et anglais.
 - Adaptation responsive des interfaces.
+- Retrait des anciennes routes de test du dossier web public.
 
 ### Vérifications effectuées
 
@@ -536,34 +632,53 @@ Les fichiers de configuration privés et la base SQLite contenant les correspond
 - Création et consultation des ressources.
 - Tests CRUD dans l'environnement initial.
 - Connexion à l'instance Omeka S commune.
-- Authentification avec un compte Omeka S.
+- Tests CRUD depuis le compte de développement lors de la précédente phase.
 - Création et sélection d'une enquête.
 - Enregistrement et conservation des quatre modèles sélectionnés.
 - Création et enregistrement des quatre tâches de test.
 - Génération d'une invitation partenaire.
 - Affichage des exercices de la base commune.
 - Enregistrement des relations RDF entre les exercices.
-- Vérification syntaxique des fichiers PHP.
+- Vérification syntaxique des 14 fichiers PHP.
 - Déploiement et vérification visuelle des principales interfaces.
+- Accessibilité publique de l'application.
+- Redirection depuis GitHub Pages vers Alwaysdata.
+- Affichage du formulaire d'authentification après déconnexion.
+- Authentification Omeka S après la publication.
+- Accès au tableau de bord et conservation de l'enquête existante.
 
-### Limites actuelles et dernières validations
+### Prise en compte des retours
 
-- Effectuer un scénario complet avec deux comptes Omeka S distincts.
+Les retours formulés sur le dépôt GitHub ont permis d'identifier plusieurs axes d'amélioration, notamment :
+
+- L'accessibilité de l'authentification.
+- L'utilisation des comptes personnels Omeka S.
+- L'accès aux opérations CRUD.
+- L'intégration à l'instance commune.
+- La gestion des droits des utilisateurs.
+
+L'application a évolué afin de répondre à ces problématiques et d'intégrer les nouvelles fonctionnalités relatives à l'enquête commune.
+
+La publication permet désormais aux étudiants et aux enseignants d'accéder à l'application et de tester les fonctionnalités selon les permissions de leur compte.
+
+### Limites actuelles et perspectives
+
+- Valider le scénario complet avec deux comptes Omeka S distincts.
 - Vérifier l'attribution des codes animaux et la confidentialité des correspondances en situation réelle.
-- Valider le CRUD complet de la V2 pendant une collecte réelle.
+- Valider le CRUD complet pendant une collecte en binôme.
 - Collecter les 16 réponses originales dans une enquête complète.
-- Finaliser l'intégration de la relation `artinq:produitePar` sans compromettre l'anonymat.
+- Vérifier la synchronisation finale des passations après une collecte complète.
+- Intégrer la relation `artinq:produitePar` sans compromettre l'anonymat.
 - Vérifier les échanges effectifs avec les applications des autres exercices.
 - Confirmer le référencement de l'Exercice 07a.
 - Harmoniser les identités des participants entre les différentes méthodes d'authentification.
-- Finaliser l'ouverture publique de la V2.
-- Permettre aux étudiants et aux enseignants de tester la dernière version.
+- Étendre les méthodes d'authentification à CAS, GitHub et Google.
 
 L'objectif est de proposer une application numérique fidèle au déroulement de l'Exercice 08, tout en assurant son intégration dans l'enquête commune Artificial Inquiries.
 
 ## 15. Références
 
-- Artificial Inquiries — Vademecum, septembre 2025, Exercice 08 — Gathering Evidence, page 54.
+- Artificial Inquiries — Vademecum, Exercice 08 — Gathering Evidence, page 54.
 - Université Paris 8 — Master Technologies de l'Hypermédia.
 - Documentation Omeka S : https://omeka.org/s/docs/
 - API REST Omeka S : https://omeka.org/s/docs/developer/api/
