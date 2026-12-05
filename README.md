@@ -1,5 +1,9 @@
-
 # Ex8 — Gathering Evidence
+
+**Master 2 THYP — Université Paris 8**  
+**Dernière mise à jour : 5 décembre 2026**
+
+[Accéder à l’application](https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html) · [Connexion directe](https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php) · [Code source V2](api-v2/)
 
 ## 1. Description
 
@@ -96,7 +100,13 @@ La V2 propose :
 - Un tableau de bord bilingue français/anglais.
 - La création et la sélection d'une enquête.
 - La consultation du suivi des exercices de l'enquête et des responsables.
-- La sélection et l'ajout de modèles et de tâches.
+- La sélection et l'ajout de modèles et de tâches, avec autocomplétion et réutilisation des ressources communes.
+- La modification et la suppression des modèles et tâches appartenant au compte connecté, sous réserve des contraintes d'utilisation des ressources.
+- La mise en évidence de l'exercice courant.
+- L'affichage des exercices dans leur ordre naturel.
+- Un lien vers la documentation du projet.
+- Des indicateurs de traitement pour les opérations longues.
+- Une fonction de dictée vocale dont le fonctionnement reste à valider.
 - Un espace partenaire avec invitation et attribution des codes animaux.
 - Une interface de collecte par animal, avec progression sur 16 réponses.
 - Des opérations de gestion des réponses réservées au partenaire autorisé.
@@ -105,7 +115,11 @@ La V2 propose :
 
 ### Navigation dans l'enquête commune
 
-L'application affiche les exercices référencés dans Omeka S et met en évidence ceux liés à l'exercice 8. Les liens transmettent les paramètres `enquete` et `lang` ; la compatibilité effective avec les autres applications reste à vérifier.
+L'application affiche les exercices référencés dans Omeka S et met en évidence ceux liés à l'exercice 8.
+
+Les liens transmettent les paramètres `enquete` et `lang`. La transmission des paramètres a été vérifiée pour les exercices 7.b et 10.a.
+
+Le lien de l'exercice 9 renvoyait une erreur 404 lors du test et celui de 7.a reste à confirmer. L'interopérabilité effective reste à vérifier.
 
 | Exercice | Rôle |
 |---|---|
@@ -124,7 +138,9 @@ La première version utilisait une instance locale (`http://localhost/omeka-s/ap
 - Exercice 8 : item 24.
 - Classe des réponses : ReponseLLM (147), modèle de ressource 69.
 
-Les réponses contiennent notamment un titre, un identifiant métier, le texte original, la tâche, le code animal et les liens vers l'enquête et l'exercice. Les opérations d'écriture passent par PHP. La synchronisation de la passation est prévue après les opérations de collecte, avec possibilité de relancer le suivi en cas d'échec.
+Les réponses contiennent notamment un titre, un identifiant métier, le texte original, la tâche, le code animal et les liens vers l'enquête et l'exercice.
+
+Les opérations d'écriture passent par PHP. La synchronisation de la passation est prévue après les opérations de collecte, avec possibilité de relancer le suivi en cas d'échec.
 
 Documentation : https://omeka.org/s/docs/developer/api/
 
@@ -139,11 +155,31 @@ Le CRUD a été testé dans la version initiale locale et dans la première vers
 | Update | Corriger une réponse autorisée |
 | Delete | Supprimer une réponse autorisée |
 
-Les écritures sont réservées au partenaire associé à l'enquête, avec contrôle de session et jeton CSRF. Le participant consulte les réponses sans accéder à la correspondance privée des modèles. Le scénario CRUD complet de la V2 avec deux comptes reste à tester.
+Les écritures sont réservées au partenaire associé à l'enquête, avec contrôle de session et jeton CSRF.
+
+Le participant consulte les réponses sans accéder à la correspondance privée des modèles. Le scénario CRUD complet de la V2 avec deux comptes reste à tester.
+
+### Gestion des modèles et des tâches
+
+Les opérations de création, consultation, modification et suppression ont été testées avec le compte de développement sur des ressources de test.
+
+Les améliorations comprennent :
+
+- La consultation des ressources communes.
+- L'autocomplétion et la réutilisation des ressources existantes.
+- La création de nouveaux modèles et de nouvelles tâches.
+- La modification des ressources appartenant au compte connecté.
+- La suppression des ressources autorisées.
+- Le blocage de la modification et de la suppression d'un modèle déjà utilisé, vérifié lors des tests.
+- La prise en compte de la propriété des ressources.
+
+Ces tests ne remplacent pas la validation des droits avec deux comptes distincts ni celle du CRUD des réponses V2.
 
 ## 9. Authentification et sécurité
 
 La V2 utilise une authentification par clés API personnelles Omeka S, vérifiées côté serveur. La connexion avec le compte de développement a été testée.
+
+Les mécanismes de sécurité comprennent :
 
 - Sessions PHP et contrôles d'accès selon le rôle.
 - Jetons CSRF pour les opérations d'écriture.
@@ -152,7 +188,7 @@ La V2 utilise une authentification par clés API personnelles Omeka S, vérifié
 - Configuration et clés API non publiées sur GitHub.
 - Intégration OAuth pour GitHub et Google.
 
-### Méthodes de connexion — mise à jour du 1er décembre 2026
+### Méthodes de connexion — mise à jour du 5 décembre 2026
 
 Suite aux retours des étudiants dans les issues GitHub, de nouvelles méthodes d'authentification ont été intégrées à l'application.
 
@@ -160,16 +196,32 @@ Suite aux retours des étudiants dans les issues GitHub, de nouvelles méthodes 
 |---|---|
 | Omeka S | Disponible — connexion testée |
 | GitHub OAuth | Intégrée — identité vérifiée et accès au tableau de bord testé avec les clés Omeka S |
-| Google OAuth | Intégrée — parcours testé avec un compte autorisé, application Google encore en mode test |
-| CAS Paris 8 | Intégration en cours — authentification universitaire non validée pour cette application |
+| Google OAuth | Intégrée — application passée en production, parcours testé avec le compte de développement et les clés Omeka S |
+| CAS Paris 8 | Non opérationnelle — intégration CAS restant à finaliser |
 
 ### Nouvelle interface d'authentification
+
+L'interface de connexion a été entièrement repensée afin d'améliorer l'expérience utilisateur.
+
+Elle propose :
+
+- Une présentation moderne en deux panneaux.
+- Une identité visuelle dédiée à Gathering Evidence.
+- Une représentation des quatre codes animaux.
+- Un formulaire de connexion Omeka S.
+- Des boutons de connexion GitHub et Google.
+- Des messages explicatifs concernant les méthodes de connexion.
+- Un accès à la documentation.
+
+La version compacte a été vérifiée sur ordinateur. La validation sur mobile reste à effectuer.
 
 [Accéder à la nouvelle interface de connexion](https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php)
 
 GitHub et Google vérifient l'identité externe ; les clés personnelles Omeka S restent nécessaires pour accéder aux ressources et effectuer les opérations autorisées.
 
-Les secrets OAuth sont conservés hors du dossier web public. L'harmonisation des identités entre les applications reste à valider. Les protections doivent être vérifiées en conditions réelles avant de considérer l'anonymat comme entièrement validé.
+Les secrets OAuth sont conservés hors du dossier web public. L'harmonisation des identités entre les applications reste à valider.
+
+Les protections doivent être vérifiées en conditions réelles avant de considérer l'anonymat comme entièrement validé.
 
 ## 10. Publication sur GitHub Pages
 
@@ -178,10 +230,25 @@ Les secrets OAuth sont conservés hors du dossier web public. L'harmonisation de
 - [Application — Gathering Evidence](https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html)
 - [Nouvelle interface d'authentification](https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php)
 - [Tableau de bord V2](https://maroua-artinq8.alwaysdata.net/api-v2/dashboard.php)
+- [Code source de la V2](api-v2/)
 
-GitHub Pages héberge le point d'entrée statique ; Alwaysdata exécute PHP et assure la communication avec Omeka S. La V2 n'utilise plus `responses.json` comme source principale des réponses : ce fichier appartient à la version de démonstration initiale.
+### Architecture de publication
 
-La V2 est désormais accessible publiquement sur Alwaysdata après retrait de la protection temporaire de test. Les fonctionnalités protégées restent soumises à l'authentification applicative. Google reste limité aux comptes de test autorisés.
+GitHub Pages héberge le point d'entrée statique ; Alwaysdata exécute PHP et assure la communication avec Omeka S.
+
+La V2 n'utilise plus `responses.json` comme source principale des réponses : ce fichier appartient à la version de démonstration initiale.
+
+La V2 est désormais accessible publiquement sur Alwaysdata après retrait de la protection temporaire de test. Les fonctionnalités protégées restent soumises à l'authentification applicative.
+
+Google OAuth est désormais configuré en production. Le parcours avec un autre utilisateur reste à vérifier.
+
+Depuis le 5 décembre 2026, les 21 fichiers sources de la V2 sont également disponibles dans le dossier `api-v2/` du dépôt GitHub :
+
+- 18 fichiers PHP.
+- 2 fichiers CSS.
+- 1 fichier JavaScript.
+
+Les configurations privées, les secrets OAuth, les clés API et la base SQLite confidentielle ne sont pas inclus dans le code source publié.
 
 ## 11. Exécution locale
 
@@ -192,7 +259,19 @@ Le prototype initial a été développé avec XAMPP et Omeka S :
 3. Ouvrir l'interface locale du prototype initial.
 4. Utiliser le backend PHP configuré pour les opérations autorisées.
 
-La V2 nécessite un environnement PHP avec cURL, PDO SQLite, HTTPS, une configuration privée et un accès à l'instance Omeka S commune. Les fichiers de configuration et la base privée ne doivent pas être placés dans le dépôt public. L'installation locale initiale ne constitue pas à elle seule une procédure de déploiement de la V2.
+La V2 nécessite :
+
+- Un environnement PHP.
+- L'extension cURL.
+- L'extension PDO SQLite.
+- Une connexion HTTPS.
+- Une configuration privée.
+- Un accès à l'instance Omeka S commune.
+- Une configuration OAuth pour GitHub et Google.
+
+Les fichiers de configuration et la base privée ne doivent pas être placés dans le dépôt public.
+
+L'installation locale initiale ne constitue pas à elle seule une procédure de déploiement de la V2.
 
 ## 12. Formulaire de l'exercice
 
@@ -212,25 +291,41 @@ Une copie d'écran du formulaire papier correspondant à l'exercice 08 — Gathe
 | `exercice8-formulaire.png` | Capture du formulaire papier |
 | `omk.sql` | Export SQL historique à vérifier avant toute réutilisation |
 | `resource-template/` | Ressources de modélisation initiales Omeka S |
+| [`api-v2/`](api-v2/) | Code source de la version PHP déployée |
 
-### Backend V2 déployé sur Alwaysdata
+### Backend V2
 
-| Fichiers | Rôle |
+| Fichier | Rôle |
 |---|---|
-| `login-omeka.php`, `logout.php`, `omeka.php` | Connexion, session et API |
-| `github-login.php`, `github-callback.php` | Vérification OAuth GitHub |
-| `google-login.php`, `google-callback.php` | Vérification OAuth Google |
-| `dashboard.php`, `enquetes.php`, `suivi-exercices.php` | Enquête et suivi |
-| `modeles.php`, `selection-modeles.php` | Gestion des modèles |
-| `partenaire.php`, `anonymisation.php`, `codes-anonymes.php` | Partenariat et anonymisation |
-| `taches.php` | Gestion des tâches |
-| `collecte.php`, `passations.php` | Collecte et synchronisation |
+| `login-omeka.php` | Interface et traitement de l'authentification |
+| `logout.php` | Déconnexion et fermeture de session |
+| `omeka.php` | Communication avec l'API Omeka S |
+| `github-login.php` | Initialisation de l'authentification GitHub |
+| `github-callback.php` | Traitement du retour OAuth GitHub |
+| `google-login.php` | Initialisation de l'authentification Google |
+| `google-callback.php` | Traitement du retour OAuth Google |
+| `dashboard.php` | Tableau de bord principal |
+| `enquetes.php` | Gestion des participants et des enquêtes |
+| `suivi-exercices.php` | Suivi et navigation entre les exercices |
+| `modeles.php` | Gestion des modèles |
+| `selection-modeles.php` | Sélection des quatre modèles |
+| `partenaire.php` | Gestion du partenariat et des invitations |
+| `anonymisation.php` | Gestion confidentielle des correspondances |
+| `codes-anonymes.php` | Gestion des codes animaux |
+| `taches.php` | Gestion et sélection des tâches |
+| `collecte.php` | Collecte et gestion des réponses |
+| `passations.php` | Synchronisation du suivi de l'exercice |
+| `design.css` | Styles généraux de l'application |
+| `login-premium.css` | Design de l'interface d'authentification |
+| `enhancements.js` | Interactions et améliorations ergonomiques |
 
-Ces fichiers backend sont déployés sur Alwaysdata ; leur présence dans le dépôt GitHub n'est pas affirmée ici.
+Ces fichiers sont publiés dans `api-v2/` sur GitHub et déployés sur Alwaysdata.
+
+GitHub Pages ne peut pas exécuter PHP ; le backend actif reste hébergé sur Alwaysdata.
 
 ## 14. Limites et perspectives
 
-### État de validation
+### État de validation au 5 décembre 2026
 
 | Fonctionnalité | État |
 |---|---|
@@ -238,19 +333,38 @@ Ces fichiers backend sont déployés sur Alwaysdata ; leur présence dans le dé
 | Sélection de quatre modèles et quatre tâches | Testée |
 | Tableau de bord et suivi des exercices | Déployés, affichage vérifié |
 | Relations RDF entre exercices 7.b, 8, 9 et 10.a | Enregistrées pour l'exercice 8 |
-| Invitation et attribution anonyme | Implémentées ; scénario réel à deux comptes à valider |
+| Invitation partenaire | Génération d'invitation testée |
+| Attribution anonyme | Implémentée ; scénario réel à deux comptes à valider |
+| CRUD des modèles et tâches | Testé avec le compte de développement |
+| Autocomplétion | Réutilisation testée |
+| Nouvelle interface de connexion | Déployée et vérifiée sur ordinateur |
+| Dictée vocale | Fonction intégrée ; fonctionnement à valider |
+| Code source V2 sur GitHub | Publié le 5 décembre 2026 |
 | Collecte CRUD V2 et synchronisation des passations | Implémentées ; test complet restant |
 | Relation `produitePar` | À finaliser sans compromettre l'anonymat |
 | Interopérabilité et identité commune | À valider entre applications |
 | Publication publique V2 | Effectuée |
 | GitHub OAuth | Parcours testé avec le compte de développement |
-| Google OAuth | Parcours testé ; ouverture à tous restante |
-| CAS Paris 8 | En cours ; blocage à résoudre |
+| Google OAuth | Mode production activé ; parcours testé avec le compte de développement |
+| CAS Paris 8 | Non opérationnel ; intégration à finaliser |
 | Réévaluation par les testeurs | À effectuer |
 
-Les prochaines validations concernent la collecte des seize réponses réelles, la confidentialité des associations, la compatibilité avec les exercices liés, l'ouverture de Google à tous les utilisateurs ainsi que l'intégration CAS.
+### Prise en compte des retours
 
-Les retours des étudiants sont pris en compte dans les mises à jour successives de l'application et de sa documentation.
+Les retours des étudiants et les recommandations pédagogiques sont pris en compte dans les mises à jour successives de l'application.
+
+Les principales améliorations apportées concernent :
+
+- L'intégration de nouvelles méthodes d'authentification.
+- L'amélioration de l'ergonomie et du design.
+- L'autocomplétion et la réutilisation des ressources communes.
+- La gestion des modèles et des tâches.
+- Les contrôles de propriété et d'accès.
+- La navigation entre les exercices.
+- Le suivi de la progression.
+- La publication du code source complet de la V2.
+
+Les prochaines validations concernent la collecte des seize réponses réelles, la confidentialité des associations, la compatibilité avec les exercices liés, la validation de Google avec un autre utilisateur ainsi que l'intégration CAS.
 
 ## 15. Références
 
