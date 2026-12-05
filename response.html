@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -102,9 +101,30 @@
             text-decoration: underline;
         }
 
+        button[aria-pressed="true"] {
+            font-weight: 700;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #6487ba;
+            outline-offset: 4px;
+        }
+
         footer {
             color: #52647a;
             font-size: 14px;
+            padding-bottom: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
         }
 
         @media (max-width: 500px) {
@@ -114,6 +134,10 @@
 
             main {
                 padding-top: 24px;
+            }
+
+            section {
+                padding: 18px;
             }
         }
     </style>
@@ -126,9 +150,9 @@
         <strong>Artificial Inquiries</strong>
 
         <div>
-            <button id="fr" type="button">FR</button>
+            <button id="fr" type="button" aria-pressed="true">FR</button>
             ·
-            <button id="en" type="button">EN</button>
+            <button id="en" type="button" aria-pressed="false">EN</button>
         </div>
     </nav>
 </header>
@@ -154,11 +178,12 @@
             Votre enquête
         </h2>
 
-        <p data-fr="Connectez-vous pour créer ou reprendre une enquête. Le partenaire attribue les codes animaux et collecte les premières réponses des modèles."
-           data-en="Sign in to create or resume an inquiry. Your partner assigns animal codes and collects the models' first responses.">
+        <p data-fr="Connectez-vous pour créer ou reprendre une enquête. Sélectionnez vos modèles et vos tâches, puis invitez votre partenaire à attribuer les codes animaux et à collecter les premières réponses des modèles."
+           data-en="Sign in to create or resume an inquiry. Select your models and tasks, then invite your partner to assign animal codes and collect the models' first responses.">
             Connectez-vous pour créer ou reprendre une enquête.
-            Le partenaire attribue les codes animaux et collecte
-            les premières réponses des modèles.
+            Sélectionnez vos modèles et vos tâches, puis invitez
+            votre partenaire à attribuer les codes animaux et à
+            collecter les premières réponses des modèles.
         </p>
 
         <a id="launch"
@@ -214,44 +239,47 @@
         </h2>
 
         <p class="muted"
-           data-fr="Mise à jour du 1er décembre 2026"
-           data-en="Updated December 1, 2026">
-            Mise à jour du 1er décembre 2026
+           data-fr="Mise à jour du 5 décembre 2026"
+           data-en="Updated December 5, 2026">
+            Mise à jour du 5 décembre 2026
         </p>
 
-        <p data-fr="Suite aux retours des étudiants, de nouvelles méthodes d’authentification ont été intégrées à l’application."
-           data-en="Following student feedback, new authentication methods have been integrated into the application.">
-            Suite aux retours des étudiants, de nouvelles méthodes
-            d’authentification ont été intégrées à l’application.
+        <p data-fr="Une nouvelle interface d’authentification est disponible. Les méthodes de connexion ont été enrichies à la suite des retours des étudiants."
+           data-en="A new authentication interface is available. Sign-in methods have been enhanced following student feedback.">
+            Une nouvelle interface d’authentification est disponible.
+            Les méthodes de connexion ont été enrichies à la suite
+            des retours des étudiants.
         </p>
 
         <ul>
-            <li data-fr="Omeka S — disponible"
-                data-en="Omeka S — available">
-                Omeka S — disponible
+            <li data-fr="Omeka S — disponible et testé"
+                data-en="Omeka S — available and tested">
+                Omeka S — disponible et testé
             </li>
 
-            <li data-fr="GitHub OAuth — intégré et testé"
-                data-en="GitHub OAuth — integrated and tested">
-                GitHub OAuth — intégré et testé
+            <li data-fr="GitHub OAuth — disponible, parcours testé avec les clés Omeka S"
+                data-en="GitHub OAuth — available, sign-in flow tested with Omeka S API keys">
+                GitHub OAuth — disponible, parcours testé avec les clés Omeka S
             </li>
 
-            <li data-fr="Google OAuth — intégré et testé (comptes de test autorisés)"
-                data-en="Google OAuth — integrated and tested (authorized test accounts)">
-                Google OAuth — intégré et testé
-                (comptes de test autorisés)
+            <li data-fr="Google OAuth — disponible en mode production, parcours testé avec les clés Omeka S"
+                data-en="Google OAuth — available in production mode, sign-in flow tested with Omeka S API keys">
+                Google OAuth — disponible en mode production,
+                parcours testé avec les clés Omeka S
             </li>
 
-            <li data-fr="CAS Paris 8 — intégration en cours"
-                data-en="CAS Paris 8 — integration in progress">
-                CAS Paris 8 — intégration en cours
+            <li data-fr="CAS Paris 8 — non disponible, intégration à finaliser"
+                data-en="CAS Paris 8 — unavailable, integration pending">
+                CAS Paris 8 — non disponible, intégration à finaliser
             </li>
         </ul>
 
-        <p data-fr="Les connexions GitHub et Google nécessitent également vos clés personnelles Omeka S."
-           data-en="GitHub and Google sign-in also require your personal Omeka S API keys.">
-            Les connexions GitHub et Google nécessitent également
-            vos clés personnelles Omeka S.
+        <p data-fr="Les connexions GitHub et Google permettent de vérifier votre identité externe. Vos clés API personnelles Omeka S restent nécessaires pour accéder aux ressources et effectuer les opérations autorisées."
+           data-en="GitHub and Google sign-in verify your external identity. Your personal Omeka S API keys are still required to access resources and perform authorized operations.">
+            Les connexions GitHub et Google permettent de vérifier
+            votre identité externe. Vos clés API personnelles Omeka S
+            restent nécessaires pour accéder aux ressources et
+            effectuer les opérations autorisées.
         </p>
 
         <a id="signin"
@@ -261,6 +289,98 @@
            data-en="View sign-in options">
             Voir les options de connexion
         </a>
+    </section>
+
+    <section>
+        <h2 data-fr="Fonctionnalités de l’application"
+            data-en="Application features">
+            Fonctionnalités de l’application
+        </h2>
+
+        <ul>
+            <li data-fr="Création et sélection d’une enquête commune."
+                data-en="Create and select a shared inquiry.">
+                Création et sélection d’une enquête commune.
+            </li>
+
+            <li data-fr="Gestion des modèles et des tâches avec autocomplétion."
+                data-en="Model and task management with autocomplete.">
+                Gestion des modèles et des tâches avec autocomplétion.
+            </li>
+
+            <li data-fr="Création, consultation, modification et suppression des ressources selon les droits du compte connecté."
+                data-en="Create, read, update and delete resources according to the signed-in user's permissions.">
+                Création, consultation, modification et suppression
+                des ressources selon les droits du compte connecté.
+            </li>
+
+            <li data-fr="Invitation d’un partenaire et attribution confidentielle des codes animaux."
+                data-en="Partner invitation and confidential assignment of animal codes.">
+                Invitation d’un partenaire et attribution
+                confidentielle des codes animaux.
+            </li>
+
+            <li data-fr="Interface de collecte anonymisée avec suivi des 16 réponses."
+                data-en="Anonymous response collection interface with progress tracking for 16 responses.">
+                Interface de collecte anonymisée avec suivi des 16 réponses.
+            </li>
+
+            <li data-fr="Navigation entre les exercices liés à l’enquête."
+                data-en="Navigation between exercises linked to the inquiry.">
+                Navigation entre les exercices liés à l’enquête.
+            </li>
+
+            <li data-fr="Interface bilingue français et anglais."
+                data-en="Bilingual French and English interface.">
+                Interface bilingue français et anglais.
+            </li>
+        </ul>
+
+        <p class="muted"
+           data-fr="Le CRUD des modèles et des tâches a été testé avec le compte de développement. La collecte complète avec deux participants, la validation des droits associés et l’interopérabilité entre applications restent à vérifier."
+           data-en="Model and task CRUD operations have been tested with the development account. Full collection with two participants, associated permission checks and interoperability between applications remain to be validated.">
+            Le CRUD des modèles et des tâches a été testé avec
+            le compte de développement. La collecte complète avec
+            deux participants, la validation des droits associés
+            et l’interopérabilité entre applications restent à vérifier.
+        </p>
+    </section>
+
+    <section>
+        <h2 data-fr="Documentation et code source"
+            data-en="Documentation and source code">
+            Documentation et code source
+        </h2>
+
+        <p data-fr="Le code source de la V2 est disponible sur GitHub. L’application PHP est hébergée sur Alwaysdata et utilise l’instance Omeka S commune du projet Artificial Inquiries."
+           data-en="The V2 source code is available on GitHub. The PHP application is hosted on Alwaysdata and uses the shared Omeka S instance of the Artificial Inquiries project.">
+            Le code source de la V2 est disponible sur GitHub.
+            L’application PHP est hébergée sur Alwaysdata et
+            utilise l’instance Omeka S commune du projet
+            Artificial Inquiries.
+        </p>
+
+        <div class="links">
+
+            <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8#readme"
+               data-fr="Documentation du projet"
+               data-en="Project documentation">
+                Documentation du projet
+            </a>
+
+            <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/tree/main/api-v2"
+               data-fr="Code source V2"
+               data-en="V2 source code">
+                Code source V2
+            </a>
+
+            <a href="https://humanum-p8.fr/omk_artificialinquiries/"
+               data-fr="Instance Omeka S"
+               data-en="Omeka S instance">
+                Instance Omeka S
+            </a>
+
+        </div>
     </section>
 
     <footer>
@@ -276,11 +396,23 @@
     const params = new URLSearchParams(location.search);
 
     function language(lang) {
+        lang = lang === 'en' ? 'en' : 'fr';
+
         document.documentElement.lang = lang;
 
         document.querySelectorAll('[data-fr]').forEach(element => {
             element.textContent = element.dataset[lang];
         });
+
+        document.getElementById('fr').setAttribute(
+            'aria-pressed',
+            String(lang === 'fr')
+        );
+
+        document.getElementById('en').setAttribute(
+            'aria-pressed',
+            String(lang === 'en')
+        );
 
         const url = new URL(
             'https://maroua-artinq8.alwaysdata.net/api-v2/dashboard.php'
