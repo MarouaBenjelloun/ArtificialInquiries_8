@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Artificial Inquiries — Gathering Evidence, exercice 8.">
     <title>Artificial Inquiries — Gathering Evidence</title>
 
     <style>
@@ -12,132 +14,301 @@
 
         body {
             margin: 0;
-            background: #f4f6fa;
-            color: #172b4d;
-            font: 16px/1.6 system-ui, sans-serif;
+            font: 16px/1.6 'Segoe UI', system-ui, sans-serif;
+            color: #20243b;
+            background: #f7f7fc;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 48px));
+            margin: auto;
         }
 
         header {
-            background: white;
-            border-bottom: 1px solid #dce3ed;
-        }
-
-        nav, main {
-            max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            background: #fff;
+            border-bottom: 1px solid #e8e7f0;
         }
 
         nav {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            gap: 16px;
         }
 
-        main {
-            padding-top: 48px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: -.4px;
         }
 
-        h1 {
-            font-size: clamp(32px, 6vw, 48px);
-            line-height: 1.15;
-            margin: 12px 0;
-        }
-
-        section {
-            background: white;
-            border: 1px solid #dce3ed;
-            border-radius: 16px;
-            padding: 24px;
-            margin: 24px 0;
-        }
-
-        .muted {
-            color: #52647a;
-        }
-
-        .animals {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .animal {
-            text-align: center;
-            background: #f4f6fa;
-            border-radius: 10px;
-            padding: 14px 5px;
-        }
-
-        .animal span {
-            display: block;
-            font-size: 32px;
-        }
-
-        .cta {
-            display: inline-block;
-            background: #244775;
+        .logo {
+            background: #5144a7;
             color: white;
-            text-decoration: none;
-            padding: 13px 22px;
+            border-radius: 12px;
+            padding: 5px 12px;
+            font-size: 23px;
+        }
+
+        .languages {
+            display: flex;
+            gap: 4px;
+            background: #f0eff7;
+            padding: 4px;
             border-radius: 9px;
-            font-weight: 600;
-        }
-
-        .cta:hover {
-            background: #19385f;
-        }
-
-        a {
-            color: #244775;
         }
 
         button {
             font: inherit;
             border: 0;
-            background: none;
-            color: #244775;
+            background: transparent;
+            color: #626078;
+            padding: 5px 12px;
             cursor: pointer;
-            text-decoration: underline;
+            border-radius: 6px;
         }
 
         button[aria-pressed="true"] {
+            background: white;
+            color: #493b9b;
+            font-weight: 700;
+            box-shadow: 0 1px 4px #24204a16;
+        }
+
+        .hero {
+            background: linear-gradient(
+                125deg,
+                #181d39,
+                #30265b 70%,
+                #49377e
+            );
+            color: white;
+            padding: 64px 0 70px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: #c5baff;
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            margin: 16px 0 22px;
+        }
+
+        .intro {
+            font-size: 19px;
+            color: #e2dff2;
+            max-width: 530px;
+            margin: 0 0 28px;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            background: #fff;
+            color: #35276b;
+            padding: 15px 23px;
+            border-radius: 10px;
             font-weight: 700;
         }
 
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid #6487ba;
-            outline-offset: 4px;
+        .cta:hover {
+            background: #eee9ff;
+        }
+
+        .panel {
+            padding: 25px;
+            border: 1px solid #ffffff30;
+            background: #ffffff0b;
+            border-radius: 20px;
+        }
+
+        .animals {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .animal {
+            background: #ffffff12;
+            border: 1px solid #ffffff15;
+            border-radius: 12px;
+            text-align: center;
+            padding: 17px 8px;
+            color: #eee9ff;
+            font-size: 14px;
+        }
+
+        .animal span {
+            display: block;
+            font-size: 37px;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .stats {
+            text-align: center;
+            color: #e0d9fa;
+            font-size: 13px;
+            margin: 20px 0 0;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section h2 {
+            font-size: 24px;
+            letter-spacing: -.5px;
+            margin: 0 0 22px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .step {
+            background: #fff;
+            border: 1px solid #e5e3ef;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .num {
+            font-size: 12px;
+            color: #6554b1;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .step h3 {
+            margin: 8px 0;
+            font-size: 17px;
+        }
+
+        .step p {
+            margin: 0;
+            color: #62647a;
+            font-size: 14px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #62647a;
+            margin: 22px 0 0;
+        }
+
+        .note a {
+            color: #493b9b;
         }
 
         footer {
-            color: #52647a;
-            font-size: 14px;
-            padding-bottom: 24px;
+            border-top: 1px solid #e5e3ef;
+            background: #fff;
+            padding: 22px 0;
+            font-size: 13px;
+            color: #62647a;
         }
 
-        li {
-            margin-bottom: 8px;
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .links {
             display: flex;
-            flex-wrap: wrap;
             gap: 18px;
+            flex-wrap: wrap;
         }
 
-        @media (max-width: 500px) {
-            .animals {
-                grid-template-columns: repeat(2, 1fr);
+        .links a {
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #a798ff;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 720px) {
+            .wrap {
+                width: calc(100% - 32px);
             }
 
-            main {
-                padding-top: 24px;
+            .hero {
+                padding: 38px 0;
             }
 
-            section {
-                padding: 18px;
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .intro {
+                font-size: 17px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .section {
+                padding: 28px 0;
+            }
+
+            .brand {
+                font-size: 14px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .animal {
+                padding: 12px;
+            }
+
+            .animal span {
+                font-size: 30px;
             }
         }
     </style>
@@ -145,301 +316,320 @@
 
 <body>
 
-<header>
-    <nav>
-        <strong>Artificial Inquiries</strong>
-
-        <div>
-            <button id="fr" type="button" aria-pressed="true">FR</button>
-            ·
-            <button id="en" type="button" aria-pressed="false">EN</button>
-        </div>
-    </nav>
-</header>
-
-<main>
-
-    <div class="muted"
-         data-fr="EXERCICE 8"
-         data-en="EXERCISE 8">
-        EXERCICE 8
-    </div>
-
-    <h1>Gathering Evidence</h1>
-
-    <p data-fr="Collecter les réponses de quatre modèles et préparer leur évaluation à l’aveugle."
-       data-en="Collect responses from four models and prepare their blind evaluation.">
-        Collecter les réponses de quatre modèles et préparer leur évaluation à l’aveugle.
-    </p>
-
-    <section>
-        <h2 data-fr="Votre enquête"
-            data-en="Your inquiry">
-            Votre enquête
-        </h2>
-
-        <p data-fr="Connectez-vous pour créer ou reprendre une enquête. Sélectionnez vos modèles et vos tâches, puis invitez votre partenaire à attribuer les codes animaux et à collecter les premières réponses des modèles."
-           data-en="Sign in to create or resume an inquiry. Select your models and tasks, then invite your partner to assign animal codes and collect the models' first responses.">
-            Connectez-vous pour créer ou reprendre une enquête.
-            Sélectionnez vos modèles et vos tâches, puis invitez
-            votre partenaire à attribuer les codes animaux et à
-            collecter les premières réponses des modèles.
-        </p>
-
-        <a id="launch"
-           class="cta"
-           href="https://maroua-artinq8.alwaysdata.net/api-v2/dashboard.php"
-           data-fr="Accéder à l’application"
-           data-en="Open application">
-            Accéder à l’application
-        </a>
-    </section>
-
-    <section>
-        <h2 data-fr="Quatre modèles · Quatre tâches · 16 réponses"
-            data-en="Four models · Four tasks · 16 responses">
-            Quatre modèles · Quatre tâches · 16 réponses
-        </h2>
-
-        <div class="animals">
-
-            <div class="animal">
-                <span>🦒</span>
-                giraffe
+    <header>
+        <nav class="wrap">
+            <div class="brand">
+                <span class="logo" aria-hidden="true">ai.</span>
+                Artificial Inquiries
             </div>
 
-            <div class="animal">
-                <span>🦥</span>
-                sloth
+            <div class="languages" aria-label="Language">
+                <button id="fr" type="button" aria-pressed="true">
+                    FR
+                </button>
+
+                <button id="en" type="button" aria-pressed="false">
+                    EN
+                </button>
             </div>
+        </nav>
+    </header>
 
-            <div class="animal">
-                <span>🐉</span>
-                dragon
+    <main>
+
+        <section class="hero">
+            <div class="wrap hero-grid">
+
+                <div>
+                    <div class="eyebrow" data-t="exercise">
+                        EXERCICE 08
+                    </div>
+
+                    <h1>Gathering<br>Evidence</h1>
+
+                    <p class="intro" data-t="intro">
+                        Collectez les réponses de quatre modèles
+                        et préparez leur évaluation à l’aveugle.
+                    </p>
+
+                    <a
+                        id="access"
+                        class="cta"
+                        href="https://maroua-artinq8.alwaysdata.net/api-v2/dashboard.php?lang=fr"
+                    >
+                        <span data-t="access">
+                            Accéder à l’application
+                        </span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="panel">
+                    <div class="animals">
+
+                        <div class="animal">
+                            <span>🦒</span>
+                            giraffe
+                        </div>
+
+                        <div class="animal">
+                            <span>🦥</span>
+                            sloth
+                        </div>
+
+                        <div class="animal">
+                            <span>🐉</span>
+                            dragon
+                        </div>
+
+                        <div class="animal">
+                            <span>🦃</span>
+                            turkey
+                        </div>
+
+                    </div>
+
+                    <p class="stats" data-t="stats">
+                        4 modèles · 4 tâches · 16 réponses
+                    </p>
+                </div>
+
             </div>
+        </section>
 
-            <div class="animal">
-                <span>🦃</span>
-                turkey
+        <section class="section">
+            <div class="wrap">
+
+                <h2 data-t="how">Comment ça marche ?</h2>
+
+                <div class="steps">
+
+                    <article class="step">
+                        <div class="num">01</div>
+
+                        <h3 data-t="s1">
+                            Préparer votre enquête
+                        </h3>
+
+                        <p data-t="p1">
+                            Sélectionnez quatre modèles
+                            et quatre tâches.
+                        </p>
+                    </article>
+
+                    <article class="step">
+                        <div class="num">02</div>
+
+                        <h3 data-t="s2">
+                            Inviter un partenaire
+                        </h3>
+
+                        <p data-t="p2">
+                            Votre partenaire attribue
+                            confidentiellement les codes animaux.
+                        </p>
+                    </article>
+
+                    <article class="step">
+                        <div class="num">03</div>
+
+                        <h3 data-t="s3">
+                            Collecter les réponses
+                        </h3>
+
+                        <p data-t="p3">
+                            Rassemblez les 16 réponses
+                            anonymisées pour l’exercice 9.
+                        </p>
+                    </article>
+
+                </div>
+
+                <p class="note">
+                    <span data-t="note">
+                        Connexion avec vos clés personnelles Omeka S.
+                        GitHub et Google sont également proposés
+                        avec ces clés.
+                        CAS Paris 8 reste indisponible.
+                    </span>
+
+                    <a
+                        id="login"
+                        href="https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php?lang=fr"
+                        data-t="options"
+                    >
+                        Options de connexion
+                    </a>
+                </p>
+
             </div>
+        </section>
 
-        </div>
-
-        <p data-fr="Les résultats sont identifiés par tâche et code animal, par exemple Z7/sloth, avant leur évaluation dans l’exercice 9."
-           data-en="Results are identified by task and animal code, for example Z7/sloth, before evaluation in Exercise 9.">
-            Les résultats sont identifiés par tâche et code animal,
-            par exemple Z7/sloth, avant leur évaluation dans l’exercice 9.
-        </p>
-    </section>
-
-    <section>
-        <h2 data-fr="Méthodes de connexion"
-            data-en="Sign-in methods">
-            Méthodes de connexion
-        </h2>
-
-        <p class="muted"
-           data-fr="Mise à jour du 5 décembre 2026"
-           data-en="Updated December 5, 2026">
-            Mise à jour du 5 décembre 2026
-        </p>
-
-        <p data-fr="Une nouvelle interface d’authentification est disponible. Les méthodes de connexion ont été enrichies à la suite des retours des étudiants."
-           data-en="A new authentication interface is available. Sign-in methods have been enhanced following student feedback.">
-            Une nouvelle interface d’authentification est disponible.
-            Les méthodes de connexion ont été enrichies à la suite
-            des retours des étudiants.
-        </p>
-
-        <ul>
-            <li data-fr="Omeka S — disponible et testé"
-                data-en="Omeka S — available and tested">
-                Omeka S — disponible et testé
-            </li>
-
-            <li data-fr="GitHub OAuth — disponible, parcours testé avec les clés Omeka S"
-                data-en="GitHub OAuth — available, sign-in flow tested with Omeka S API keys">
-                GitHub OAuth — disponible, parcours testé avec les clés Omeka S
-            </li>
-
-            <li data-fr="Google OAuth — disponible en mode production, parcours testé avec les clés Omeka S"
-                data-en="Google OAuth — available in production mode, sign-in flow tested with Omeka S API keys">
-                Google OAuth — disponible en mode production,
-                parcours testé avec les clés Omeka S
-            </li>
-
-            <li data-fr="CAS Paris 8 — non disponible, intégration à finaliser"
-                data-en="CAS Paris 8 — unavailable, integration pending">
-                CAS Paris 8 — non disponible, intégration à finaliser
-            </li>
-        </ul>
-
-        <p data-fr="Les connexions GitHub et Google permettent de vérifier votre identité externe. Vos clés API personnelles Omeka S restent nécessaires pour accéder aux ressources et effectuer les opérations autorisées."
-           data-en="GitHub and Google sign-in verify your external identity. Your personal Omeka S API keys are still required to access resources and perform authorized operations.">
-            Les connexions GitHub et Google permettent de vérifier
-            votre identité externe. Vos clés API personnelles Omeka S
-            restent nécessaires pour accéder aux ressources et
-            effectuer les opérations autorisées.
-        </p>
-
-        <a id="signin"
-           class="cta"
-           href="https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php"
-           data-fr="Voir les options de connexion"
-           data-en="View sign-in options">
-            Voir les options de connexion
-        </a>
-    </section>
-
-    <section>
-        <h2 data-fr="Fonctionnalités de l’application"
-            data-en="Application features">
-            Fonctionnalités de l’application
-        </h2>
-
-        <ul>
-            <li data-fr="Création et sélection d’une enquête commune."
-                data-en="Create and select a shared inquiry.">
-                Création et sélection d’une enquête commune.
-            </li>
-
-            <li data-fr="Gestion des modèles et des tâches avec autocomplétion."
-                data-en="Model and task management with autocomplete.">
-                Gestion des modèles et des tâches avec autocomplétion.
-            </li>
-
-            <li data-fr="Création, consultation, modification et suppression des ressources selon les droits du compte connecté."
-                data-en="Create, read, update and delete resources according to the signed-in user's permissions.">
-                Création, consultation, modification et suppression
-                des ressources selon les droits du compte connecté.
-            </li>
-
-            <li data-fr="Invitation d’un partenaire et attribution confidentielle des codes animaux."
-                data-en="Partner invitation and confidential assignment of animal codes.">
-                Invitation d’un partenaire et attribution
-                confidentielle des codes animaux.
-            </li>
-
-            <li data-fr="Interface de collecte anonymisée avec suivi des 16 réponses."
-                data-en="Anonymous response collection interface with progress tracking for 16 responses.">
-                Interface de collecte anonymisée avec suivi des 16 réponses.
-            </li>
-
-            <li data-fr="Navigation entre les exercices liés à l’enquête."
-                data-en="Navigation between exercises linked to the inquiry.">
-                Navigation entre les exercices liés à l’enquête.
-            </li>
-
-            <li data-fr="Interface bilingue français et anglais."
-                data-en="Bilingual French and English interface.">
-                Interface bilingue français et anglais.
-            </li>
-        </ul>
-
-        <p class="muted"
-           data-fr="Le CRUD des modèles et des tâches a été testé avec le compte de développement. La collecte complète avec deux participants, la validation des droits associés et l’interopérabilité entre applications restent à vérifier."
-           data-en="Model and task CRUD operations have been tested with the development account. Full collection with two participants, associated permission checks and interoperability between applications remain to be validated.">
-            Le CRUD des modèles et des tâches a été testé avec
-            le compte de développement. La collecte complète avec
-            deux participants, la validation des droits associés
-            et l’interopérabilité entre applications restent à vérifier.
-        </p>
-    </section>
-
-    <section>
-        <h2 data-fr="Documentation et code source"
-            data-en="Documentation and source code">
-            Documentation et code source
-        </h2>
-
-        <p data-fr="Le code source de la V2 est disponible sur GitHub. L’application PHP est hébergée sur Alwaysdata et utilise l’instance Omeka S commune du projet Artificial Inquiries."
-           data-en="The V2 source code is available on GitHub. The PHP application is hosted on Alwaysdata and uses the shared Omeka S instance of the Artificial Inquiries project.">
-            Le code source de la V2 est disponible sur GitHub.
-            L’application PHP est hébergée sur Alwaysdata et
-            utilise l’instance Omeka S commune du projet
-            Artificial Inquiries.
-        </p>
-
-        <div class="links">
-
-            <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8#readme"
-               data-fr="Documentation du projet"
-               data-en="Project documentation">
-                Documentation du projet
-            </a>
-
-            <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/tree/main/api-v2"
-               data-fr="Code source V2"
-               data-en="V2 source code">
-                Code source V2
-            </a>
-
-            <a href="https://humanum-p8.fr/omk_artificialinquiries/"
-               data-fr="Instance Omeka S"
-               data-en="Omeka S instance">
-                Instance Omeka S
-            </a>
-
-        </div>
-    </section>
+    </main>
 
     <footer>
-        Maroua Benjelloun Touimi · Université Paris 8 ·
-        <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8">
-            GitHub
-        </a>
+        <div class="wrap foot">
+
+            <span>
+                Maroua Benjelloun Touimi · Université Paris 8
+            </span>
+
+            <div class="links">
+
+                <a
+                    href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8#readme"
+                    data-t="docs"
+                >
+                    Documentation
+                </a>
+
+                <a
+                    href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/tree/main/api-v2"
+                    data-t="source"
+                >
+                    Code source
+                </a>
+
+                <a href="https://humanum-p8.fr/omk_artificialinquiries/">
+                    Omeka S
+                </a>
+
+            </div>
+        </div>
     </footer>
 
-</main>
+    <script>
 
-<script>
-    const params = new URLSearchParams(location.search);
+        const fr = {
+            exercise: 'EXERCICE 08',
 
-    function language(lang) {
-        lang = lang === 'en' ? 'en' : 'fr';
+            intro: 'Collectez les réponses de quatre modèles et préparez leur évaluation à l’aveugle.',
 
-        document.documentElement.lang = lang;
+            access: 'Accéder à l’application',
 
-        document.querySelectorAll('[data-fr]').forEach(element => {
-            element.textContent = element.dataset[lang];
-        });
+            stats: '4 modèles · 4 tâches · 16 réponses',
 
-        document.getElementById('fr').setAttribute(
-            'aria-pressed',
-            String(lang === 'fr')
-        );
+            how: 'Comment ça marche ?',
 
-        document.getElementById('en').setAttribute(
-            'aria-pressed',
-            String(lang === 'en')
-        );
+            s1: 'Préparer votre enquête',
 
-        const url = new URL(
-            'https://maroua-artinq8.alwaysdata.net/api-v2/dashboard.php'
-        );
+            p1: 'Sélectionnez quatre modèles et quatre tâches.',
 
-        url.searchParams.set('lang', lang);
+            s2: 'Inviter un partenaire',
 
-        const id = params.get('enquete');
+            p2: 'Votre partenaire attribue confidentiellement les codes animaux.',
 
-        if (id && /^[1-9][0-9]{0,9}$/.test(id)) {
-            url.searchParams.set('enquete', id);
+            s3: 'Collecter les réponses',
+
+            p3: 'Rassemblez les 16 réponses anonymisées pour l’exercice 9.',
+
+            note: 'Connexion avec vos clés personnelles Omeka S. GitHub et Google sont également proposés avec ces clés. CAS Paris 8 reste indisponible.',
+
+            options: 'Options de connexion',
+
+            docs: 'Documentation',
+
+            source: 'Code source'
+        };
+
+        const en = {
+            exercise: 'EXERCISE 08',
+
+            intro: 'Collect responses from four models and prepare them for blind evaluation.',
+
+            access: 'Open the application',
+
+            stats: '4 models · 4 tasks · 16 responses',
+
+            how: 'How does it work?',
+
+            s1: 'Prepare your inquiry',
+
+            p1: 'Select four models and four tasks.',
+
+            s2: 'Invite a partner',
+
+            p2: 'Your partner assigns animal codes confidentially.',
+
+            s3: 'Collect responses',
+
+            p3: 'Gather the 16 anonymized responses for exercise 9.',
+
+            note: 'Sign in with your personal Omeka S keys. GitHub and Google are also available with these keys. CAS Paris 8 remains unavailable.',
+
+            options: 'Sign-in options',
+
+            docs: 'Documentation',
+
+            source: 'Source code'
+        };
+
+        const params = new URLSearchParams(location.search);
+
+        function setLang(lang) {
+
+            lang = lang === 'en' ? 'en' : 'fr';
+
+            document.documentElement.lang = lang;
+
+            const dict = lang === 'en' ? en : fr;
+
+            document.querySelectorAll('[data-t]').forEach(el => {
+                el.textContent = dict[el.dataset.t];
+            });
+
+            for (const l of ['fr', 'en']) {
+                document.getElementById(l).setAttribute(
+                    'aria-pressed',
+                    String(l === lang)
+                );
+            }
+
+            for (const [id, page] of [
+                ['access', 'dashboard.php'],
+                ['login', 'login-omeka.php']
+            ]) {
+
+                const u = new URL(
+                    'https://maroua-artinq8.alwaysdata.net/api-v2/' + page
+                );
+
+                u.searchParams.set('lang', lang);
+
+                if (params.has('enquete')) {
+                    u.searchParams.set(
+                        'enquete',
+                        params.get('enquete')
+                    );
+                }
+
+                document.getElementById(id).href = u.href;
+            }
+
+            params.set('lang', lang);
+
+            try {
+                history.replaceState(
+                    null,
+                    '',
+                    location.pathname +
+                    '?' +
+                    params.toString() +
+                    location.hash
+                );
+            } catch (e) {}
         }
 
-        document.getElementById('launch').href = url.href;
+        for (const l of ['fr', 'en']) {
+            document.getElementById(l).addEventListener(
+                'click',
+                () => setLang(l)
+            );
+        }
 
-        const signin = new URL(url.href);
+        setLang(params.get('lang'));
 
-        signin.pathname = '/api-v2/login-omeka.php';
-
-        document.getElementById('signin').href = signin.href;
-    }
-
-    document.getElementById('fr').onclick = () => language('fr');
-    document.getElementById('en').onclick = () => language('en');
-
-    language(params.get('lang') === 'en' ? 'en' : 'fr');
-</script>
+    </script>
 
 </body>
 </html>
