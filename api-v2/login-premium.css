@@ -1,0 +1,39 @@
+/* Login only — no changes to the workspace. */
+body.login-page{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:clamp(16px,4vw,56px);background:radial-gradient(ellipse at 0% 100%,#30236b 0,transparent 42%),radial-gradient(ellipse at 100% 0%,#29245c 0,transparent 45%),#11152e;font-size:15px;color:#151a34}
+.login-page .login-shell{display:grid;grid-template-columns:1fr 1.06fr;width:100%;max-width:1080px;min-height:0;margin:auto;padding:0;border:1px solid #ffffff24;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 24px 70px #080a2060;box-sizing:border-box}
+.login-page .login-intro{display:flex;flex-direction:column;justify-content:center;gap:46px;padding:clamp(28px,4vw,58px);background:linear-gradient(145deg,#11152f,#1d2350);color:white;min-width:0}
+.login-page .login-intro:before,.login-page .login-intro:after{display:none}
+.login-page .login-brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;letter-spacing:-.025em}.login-page .login-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#4933a3;color:white;font-size:23px}
+.login-page .login-kicker{font-size:11px;letter-spacing:.16em;color:#d0c3ff;text-transform:uppercase;font-weight:700}.login-page .login-intro h1{font-size:clamp(38px,4.3vw,58px);line-height:1.04;letter-spacing:-.045em;margin:22px 0 24px;color:white}.login-accent{background:linear-gradient(transparent 78%,#6544d5 78%,#6544d5 94%,transparent 94%)}.login-page .login-intro p{font-size:16px;line-height:1.65;color:#e0e1f1;margin:0;max-width:36ch}
+.login-page .login-animals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:320px;margin:32px 0 0;letter-spacing:0}.login-page .login-animals span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #ffffff25;background:#ffffff09;border-radius:15px;font-size:30px}
+.login-page .login-panel{box-sizing:border-box;min-width:0;width:100%;padding:clamp(28px,4vw,58px);align-self:center;background:white}.login-page .login-panel>span.muted{background:#eee9ff;color:#5032b1;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700}.login-page .login-panel h2{font-size:clamp(30px,3vw,40px);line-height:1.15;letter-spacing:-.045em;margin:16px 0 8px;color:#151a34}.login-page .login-panel p{line-height:1.5;margin:8px 0 18px}.login-page .login-panel .muted{color:#62677d}.login-page .login-panel label{display:block;font-size:14px;font-weight:650;margin:20px 0 8px}.login-page .login-panel input:not([type=hidden]){width:100%;box-sizing:border-box;min-height:48px;border:1px solid #d5d4e3;background:#fff;border-radius:10px;padding:12px 14px;font-size:16px;color:#151a34}.login-page .login-panel input:focus{outline:2px solid #7555db;outline-offset:2px}.login-page .login-panel button{width:100%;min-height:50px;margin-top:24px;border:0;border-radius:10px;background:#5634c7;color:white;font-size:15px;font-weight:700}.login-page .login-panel button:hover{background:#4526ad}.login-page .login-divider{display:flex;align-items:center;gap:12px;margin:24px 0 16px;font-size:12px;color:#62677d}.login-page .login-divider:before,.login-page .login-divider:after{content:'';flex:1;height:1px;background:#dedde8}.login-page .login-oauth{display:grid;grid-template-columns:1fr 1fr;gap:12px}.login-page .login-oauth a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid #d5d4e3;border-radius:10px;color:#151a34;text-decoration:none;font-weight:650;box-sizing:border-box}.login-page .login-oauth a:hover{background:#f5f2ff}.login-page .login-oauth svg{width:21px;height:21px}.login-page .login-oauth a:focus-visible,.login-page button:focus-visible{outline:2px solid #7555db;outline-offset:3px}.login-page .login-panel small{font-size:12px;color:#62677d}.login-page .login-panel>p:last-child{margin:14px 0 0}.login-page .ai8-help{margin:18px auto 0;color:#d8d5ee;font-size:12px;text-align:center}.login-page .ai8-help a{color:#d8d5ee}
+@media(max-width:760px){body.login-page{padding:16px}.login-page .login-shell{grid-template-columns:1fr;max-width:520px;margin:auto}.login-page .login-intro{padding:26px;gap:24px}.login-page .login-intro h1{font-size:36px;margin:12px 0}.login-page .login-intro h1 br{display:none}.login-page .login-intro h1 br:after{content:' '}.login-page .login-intro p{font-size:14px}.login-page .login-animals{max-width:220px;margin-top:18px;gap:8px}.login-page .login-animals span{font-size:23px}.login-page .login-panel{padding:26px}}
+@media(max-width:360px){.login-page .login-oauth{grid-template-columns:1fr}.login-page .login-intro,.login-page .login-panel{padding:20px}}
+/* Compact desktop layout; keep natural scrolling on small screens. */
+@media (min-width:761px){
+body.login-page{padding:16px 24px;}
+.login-page .login-shell{max-width:980px;}
+.login-page .login-intro,.login-page .login-panel{padding:30px 36px;}
+.login-page .login-intro{gap:26px;}
+.login-page .login-intro h1{font-size:clamp(36px,4vw,48px);margin:14px 0 16px;}
+.login-page .login-intro p{font-size:15px;line-height:1.5;}
+.login-page .login-animals{max-width:240px;margin-top:20px;gap:10px;}
+.login-page .login-animals span{font-size:25px;}
+.login-page .login-panel h2{font-size:32px;margin:12px 0 6px;}
+.login-page .login-panel p{margin:6px 0 10px;line-height:1.4;}
+.login-page .login-panel label{margin:12px 0 5px;}
+.login-page .login-panel input:not([type=hidden]){min-height:40px;padding:8px 12px;}
+.login-page .login-panel button{min-height:42px;margin-top:16px;}
+.login-page .login-divider{margin:16px 0 10px;}
+.login-page .login-oauth a{min-height:42px;}
+.login-page .login-panel>p:last-child{margin:10px 0 0;}
+.login-page .ai8-help{margin-top:10px;}
+}
+@media (min-width:761px) and (max-height:650px){
+.login-page .login-intro,.login-page .login-panel{padding:20px 28px;}
+.login-page .login-intro{gap:18px;}
+.login-page .login-panel label{margin-top:8px;}
+.login-page .login-panel h2{font-size:28px;}
+.login-page .login-panel button{margin-top:12px;}
+.login-page .login-divider{margin:12px 0 8px;}
+}
