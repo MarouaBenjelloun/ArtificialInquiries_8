@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,67 +8,273 @@
 body{font-family:Arial,sans-serif;background:#f3f5f9;color:#142744;margin:0;padding:30px}
 main{max-width:900px;margin:auto;background:white;padding:35px;border-radius:12px}
 h1,h2{color:#234574}
-p{line-height:1.7}
+p,li{line-height:1.7}
 a{color:#234574}
 hr{margin:40px 0;border:0;border-top:1px solid #ddd}
+@media(max-width:600px){
+body{padding:12px}
+main{padding:20px}
+}
 </style>
 </head>
 <body>
 <main>
+
 <a href="response.html">← Retour à l'application / Back to application</a>
 
 <h1>Conditions d'utilisation</h1>
-<p>Dernière mise à jour : 4 décembre 2026</p>
+<p>Dernière mise à jour : 8 décembre 2026</p>
 
 <h2>1. Objet</h2>
-<p>Artificial Inquiries – Gathering Evidence est une application universitaire destinée à la collecte, à la gestion et à l'anonymisation des réponses de modèles de langage.</p>
 
-<h2>2. Accès</h2>
-<p>Les utilisateurs doivent utiliser leurs propres comptes et identifiants. L'accès aux fonctionnalités Omeka S nécessite des autorisations adaptées.</p>
+<p>Artificial Inquiries – Gathering Evidence est une application universitaire développée dans le cadre du Master 2 Technologies de l'Hypermédia de l'Université Paris 8.</p>
 
-<h2>3. Utilisation responsable</h2>
+<p>Elle est destinée à la réalisation de l'exercice 8 du projet Artificial Inquiries, consacré à la collecte, à la gestion et à l'anonymisation des réponses de modèles de langage.</p>
+
+<p>L'application permet de préparer seize réponses issues de quatre modèles et de quatre tâches en vue de leur évaluation à l'aveugle.</p>
+
+<h2>2. Accès et authentification</h2>
+
+<p>L'application propose quatre méthodes d'authentification :</p>
+
+<ul>
+<li>Omeka S.</li>
+<li>GitHub OAuth.</li>
+<li>Google OAuth.</li>
+<li>CAS Paris 8.</li>
+</ul>
+
+<p>Les utilisateurs doivent utiliser leurs propres comptes et identifiants.</p>
+
+<p>Les connexions GitHub, Google et CAS Paris 8 ne nécessitent pas de clés API personnelles Omeka S.</p>
+
+<p>Les utilisateurs doivent protéger leurs identifiants et ne pas transmettre leurs mots de passe ou leurs clés API à d'autres participants.</p>
+
+<p>L'accès aux fonctionnalités dépend de l'identité authentifiée, du rôle de l'utilisateur et des autorisations applicables.</p>
+
+<h2>3. Participants et enquêtes</h2>
+
+<p>L'application récupère ou crée un identifiant de participant dans la base Omeka S commune.</p>
+
+<p>Les utilisateurs peuvent sélectionner une enquête existante associée à leur identité ou créer une nouvelle enquête.</p>
+
+<p>Les enquêtes sont destinées à être réutilisées entre les différents exercices du projet Artificial Inquiries.</p>
+
+<p>Les utilisateurs doivent privilégier la réutilisation des ressources communes existantes et éviter la création de doublons inutiles.</p>
+
+<h2>4. Rôles et partenariats</h2>
+
+<p>Le fonctionnement de l'exercice repose sur deux rôles complémentaires :</p>
+
+<ul>
+<li>Le participant prépare son enquête et sélectionne les modèles et les tâches.</li>
+<li>Le partenaire accepte une invitation, attribue les codes animaux et collecte les réponses des modèles.</li>
+</ul>
+
+<p>Les invitations de partenariat doivent être transmises uniquement aux personnes concernées.</p>
+
+<p>Chaque partenaire doit utiliser son propre compte et respecter les autorisations associées à son rôle.</p>
+
+<h2>5. Utilisation responsable</h2>
+
 <p>Les utilisateurs doivent respecter les autres participants, la confidentialité des données, les droits d'auteur et les règles du projet universitaire.</p>
-<p>Il est interdit de tenter de modifier ou de supprimer sans autorisation les ressources appartenant à d'autres participants.</p>
 
-<h2>4. Anonymisation</h2>
-<p>Les participants doivent respecter le principe d'anonymisation des réponses et ne pas divulguer les correspondances confidentielles entre les modèles et les codes anonymes.</p>
+<p>Il est notamment interdit de :</p>
 
-<h2>5. Disponibilité</h2>
-<p>L'application est développée dans un cadre universitaire. Sa disponibilité et son fonctionnement peuvent dépendre des services externes utilisés.</p>
+<ul>
+<li>Usurper l'identité d'un autre participant.</li>
+<li>Accéder sans autorisation aux ressources privées.</li>
+<li>Contourner les mécanismes d'authentification ou de sécurité.</li>
+<li>Modifier ou supprimer sans autorisation les ressources appartenant à d'autres utilisateurs.</li>
+<li>Publier des mots de passe, des clés API ou des informations confidentielles.</li>
+<li>Présenter des réponses fictives comme des résultats réels de collecte.</li>
+<li>Perturber volontairement le fonctionnement de l'application ou de la base commune.</li>
+</ul>
 
-<h2>6. Confidentialité</h2>
-<p>Consultez notre <a href="privacy.html">politique de confidentialité</a>.</p>
+<h2>6. Gestion des ressources et droits de propriété</h2>
 
-<h2>7. Contact</h2>
+<p>Les fonctionnalités de création, de consultation, de modification et de suppression des ressources sont soumises aux contrôles d'accès de l'application.</p>
+
+<p>La modification et la suppression sont réservées au participant ayant enregistré la ressource, sous réserve des autorisations et des contraintes applicables dans la base commune.</p>
+
+<p>Les ressources déjà utilisées dans une enquête ou liées à d'autres ressources peuvent faire l'objet de restrictions supplémentaires.</p>
+
+<h2>7. Anonymisation et intégrité des réponses</h2>
+
+<p>Les participants doivent respecter le principe d'évaluation à l'aveugle.</p>
+
+<p>Les correspondances confidentielles entre les modèles et les codes animaux giraffe, sloth, dragon et turkey ne doivent pas être divulguées pendant la phase d'évaluation.</p>
+
+<p>Le partenaire doit collecter la première réponse produite par chaque modèle pour chaque tâche, conformément aux consignes pédagogiques.</p>
+
+<p>Les réponses doivent être enregistrées fidèlement, sans modification de leur contenu original susceptible de fausser l'évaluation.</p>
+
+<p>Les corrections nécessaires en cas d'erreur de saisie doivent préserver l'intégrité de la réponse originale.</p>
+
+<h2>8. Disponibilité et limites</h2>
+
+<p>L'application est développée dans un cadre universitaire et peut évoluer au cours du projet.</p>
+
+<p>Sa disponibilité dépend notamment des services GitHub Pages, Alwaysdata, Omeka S, GitHub OAuth, Google OAuth et CAS Paris 8.</p>
+
+<p>Des interruptions, des opérations de maintenance ou des difficultés de communication avec les services externes peuvent survenir.</p>
+
+<p>Certaines fonctionnalités nécessitent encore des validations en conditions réelles, notamment les échanges entre exercices et les scénarios complets impliquant plusieurs participants.</p>
+
+<h2>9. Confidentialité</h2>
+
+<p>Le traitement des données personnelles est décrit dans la <a href="privacy.html">politique de confidentialité</a>.</p>
+
+<p>Les utilisateurs doivent éviter de transmettre des données personnelles inutiles ou sensibles dans les tâches, documents et réponses enregistrés dans la base commune.</p>
+
+<h2>10. Documentation et assistance</h2>
+
+<p>Les documentations suivantes sont disponibles :</p>
+
+<ul>
+<li><a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/blob/main/api-v2/docs/UTILISATEUR.md">Guide utilisateur</a>.</li>
+<li><a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/blob/main/api-v2/docs/TECHNIQUE.md">Documentation technique</a>.</li>
+<li><a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/blob/main/api-v2/docs/INSTALLATION.md">Guide d'installation</a>.</li>
+</ul>
+
+<p>Les problèmes techniques peuvent être signalés dans les <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/issues">issues GitHub du projet</a>.</p>
+
+<h2>11. Contact</h2>
+
+<p>Pour toute question concernant l'application :</p>
+
 <p><a href="mailto:maroua.bt123@gmail.com">maroua.bt123@gmail.com</a></p>
 
 <hr>
 
-<h1 lang="en">Terms of Use</h1>
 <div lang="en">
-<p>Last updated: December 4, 2026</p>
+
+<h1>Terms of Use</h1>
+
+<p>Last updated: December 8, 2026</p>
 
 <h2>1. Purpose</h2>
-<p>Artificial Inquiries – Gathering Evidence is an academic application for collecting, managing and anonymizing language model responses.</p>
 
-<h2>2. Access</h2>
-<p>Users must use their own accounts and credentials. Access to Omeka S features requires appropriate permissions.</p>
+<p>Artificial Inquiries – Gathering Evidence is an academic application developed as part of the second year of the Hypermedia Technologies Master's programme at Université Paris 8.</p>
 
-<h2>3. Responsible use</h2>
-<p>Users must respect other participants, privacy, copyright and academic project rules. Unauthorized modification or deletion of another participant's resources is prohibited.</p>
+<p>It supports exercise 8 of the Artificial Inquiries project, dedicated to collecting, managing and anonymizing language model responses.</p>
 
-<h2>4. Anonymization</h2>
-<p>Users must preserve response anonymity and must not disclose confidential mappings between models and anonymous codes.</p>
+<p>The application prepares sixteen responses from four models and four tasks for blind evaluation.</p>
 
-<h2>5. Availability</h2>
-<p>This academic application depends on external services and its availability is not guaranteed.</p>
+<h2>2. Access and authentication</h2>
 
-<h2>6. Privacy</h2>
-<p>Read our <a href="privacy.html">Privacy Policy</a>.</p>
+<p>The application provides four authentication methods:</p>
 
-<h2>7. Contact</h2>
+<ul>
+<li>Omeka S.</li>
+<li>GitHub OAuth.</li>
+<li>Google OAuth.</li>
+<li>Paris 8 CAS.</li>
+</ul>
+
+<p>Users must use their own accounts and credentials.</p>
+
+<p>GitHub, Google and Paris 8 CAS authentication do not require personal Omeka S API keys.</p>
+
+<p>Users must protect their credentials and must not share passwords or API keys with other participants.</p>
+
+<p>Access to application features depends on the authenticated identity, user role and applicable permissions.</p>
+
+<h2>3. Participants and inquiries</h2>
+
+<p>The application retrieves or creates participant identifiers in the shared Omeka S database.</p>
+
+<p>Users can select an existing inquiry associated with their identity or create a new inquiry.</p>
+
+<p>Inquiries are intended to be reused across the different Artificial Inquiries exercises.</p>
+
+<p>Users should reuse existing shared resources and avoid creating unnecessary duplicates.</p>
+
+<h2>4. Roles and partnerships</h2>
+
+<p>The exercise relies on two complementary roles:</p>
+
+<ul>
+<li>The participant prepares the inquiry and selects models and tasks.</li>
+<li>The partner accepts an invitation, assigns animal codes and collects model responses.</li>
+</ul>
+
+<p>Partnership invitations must only be shared with the intended recipients.</p>
+
+<p>Each partner must use their own account and respect the permissions associated with their role.</p>
+
+<h2>5. Responsible use</h2>
+
+<p>Users must respect other participants, confidentiality, copyright and academic project rules.</p>
+
+<p>The following activities are prohibited:</p>
+
+<ul>
+<li>Impersonating another participant.</li>
+<li>Accessing private resources without authorization.</li>
+<li>Bypassing authentication or security mechanisms.</li>
+<li>Modifying or deleting another user's resources without authorization.</li>
+<li>Publishing passwords, API keys or confidential information.</li>
+<li>Presenting fictional responses as actual collected results.</li>
+<li>Intentionally disrupting the application or shared database.</li>
+</ul>
+
+<h2>6. Resource management and ownership</h2>
+
+<p>Resource creation, consultation, modification and deletion are subject to application access controls.</p>
+
+<p>Modification and deletion are restricted to the participant who registered the resource, subject to applicable permissions and shared database constraints.</p>
+
+<p>Resources already used in an inquiry or linked to other resources may be subject to additional restrictions.</p>
+
+<h2>7. Anonymization and response integrity</h2>
+
+<p>Participants must respect the principles of blind evaluation.</p>
+
+<p>Confidential mappings between models and the animal codes giraffe, sloth, dragon and turkey must not be disclosed during evaluation.</p>
+
+<p>The partner must collect the first response generated by each model for each task, in accordance with the academic instructions.</p>
+
+<p>Responses must be recorded faithfully without altering their original content in a way that could distort the evaluation.</p>
+
+<p>Corrections required due to data entry errors must preserve the integrity of the original response.</p>
+
+<h2>8. Availability and limitations</h2>
+
+<p>The application is developed within an academic framework and may evolve throughout the project.</p>
+
+<p>Its availability depends on external services, including GitHub Pages, Alwaysdata, Omeka S, GitHub OAuth, Google OAuth and Paris 8 CAS.</p>
+
+<p>Service interruptions, maintenance operations and external communication difficulties may occur.</p>
+
+<p>Some features still require real-world validation, particularly cross-exercise interoperability and complete multi-participant scenarios.</p>
+
+<h2>9. Privacy</h2>
+
+<p>Personal data processing is described in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<p>Users should avoid including unnecessary or sensitive personal information in tasks, documents and responses stored in the shared database.</p>
+
+<h2>10. Documentation and support</h2>
+
+<p>The following documentation is available:</p>
+
+<ul>
+<li><a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/blob/main/api-v2/docs/UTILISATEUR.md">User guide</a>.</li>
+<li><a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/blob/main/api-v2/docs/TECHNIQUE.md">Technical documentation</a>.</li>
+<li><a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/blob/main/api-v2/docs/INSTALLATION.md">Installation guide</a>.</li>
+</ul>
+
+<p>Technical issues can be reported through the <a href="https://github.com/MarouaBenjelloun/ArtificialInquiries_8/issues">project's GitHub issues</a>.</p>
+
+<h2>11. Contact</h2>
+
+<p>For questions concerning the application:</p>
+
 <p><a href="mailto:maroua.bt123@gmail.com">maroua.bt123@gmail.com</a></p>
+
 </div>
+
 </main>
 </body>
 </html>
