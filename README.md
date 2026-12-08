@@ -5,6 +5,10 @@
 
 [Accéder à l’application](https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html) · [Connexion directe](https://maroua-artinq8.alwaysdata.net/api-v2/login-omeka.php) · [Code source V2](api-v2/)
 
+### Documentations
+
+[Guide utilisateur](api-v2/docs/UTILISATEUR.md) · [Documentation technique](api-v2/docs/TECHNIQUE.md) · [Guide d'installation](api-v2/docs/INSTALLATION.md)
+
 ## 1. Description
 
 Ce projet est réalisé dans le cadre de l'exercice 08 — Gathering Evidence du projet Artificial Inquiries (Master 2 THYP, Université Paris 8).
@@ -119,6 +123,10 @@ La correspondance réelle entre les modèles et les codes animaux est conservée
 
 `response.html` constitue le point d'entrée GitHub Pages de l'application PHP.
 
+La page d'accueil présente le fonctionnement de l'exercice, les quatre codes animaux et les différentes possibilités de connexion.
+
+Les informations concernant les connexions Omeka S, GitHub, Google et CAS Paris 8 ont été actualisées en français et en anglais.
+
 ### Fonctionnalités de la V2
 
 - Une interface bilingue français/anglais.
@@ -146,7 +154,7 @@ La correspondance réelle entre les modèles et les codes animaux est conservée
 - Une interface de collecte avec progression sur 16 réponses.
 - Une consultation anonymisée pour le participant.
 - Un mécanisme de synchronisation de la passation.
-- Un accès à la documentation du projet.
+- Un accès direct aux trois documentations du projet depuis les interfaces PHP.
 
 ### Navigation dans l'enquête commune
 
@@ -188,6 +196,15 @@ Lorsqu'un traitement est lancé, un modal informe l'utilisateur que l'opération
 
 La dictée vocale facilite la saisie des informations dans les champs de texte compatibles.
 
+Les interfaces PHP proposent également un pied de page contenant des liens vers :
+
+- Le guide utilisateur.
+- La documentation technique.
+- Le guide d'installation.
+- La documentation officielle de l'API Omeka S.
+
+Les libellés des liens sont adaptés à la langue sélectionnée.
+
 ## 7. Intégration avec l'API Omeka S
 
 La première version utilisait une instance locale (`http://localhost/omeka-s/api/items`).
@@ -222,7 +239,20 @@ Il permet de relier la réalisation de l'exercice à l'enquête commune, notamme
 
 La synchronisation est prévue après les opérations de collecte, avec possibilité de relancer le suivi en cas d'échec.
 
-La validation finale après l'enregistrement des seize réponses reste à effectuer.
+### Prise en compte du retour d'interopérabilité — Issue #15
+
+Suite au retour concernant l'impossibilité de reconnaître l'exercice 8 comme terminé dans l'enquête commune, le mécanisme de passation intègre les relations suivantes :
+
+- `dcterms:isPartOf` : association de la passation à l'enquête active.
+- `artinq:porteSur` : association de la passation à l'exercice 8, correspondant à l'item 24 dans Omeka S.
+
+Le mécanisme prévoit la mise à jour du statut de réalisation lorsque les seize réponses attendues sont enregistrées.
+
+La correction est implémentée dans le backend et publiée sur GitHub.
+
+La validation finale après l'enregistrement des seize réponses, ainsi que la reconnaissance de la passation depuis les autres applications, restent à effectuer.
+
+[Consulter l'issue #15](https://github.com/MarouaBenjelloun/ArtificialInquiries_8/issues/15)
 
 Documentation API : https://omeka.org/s/docs/developer/api/
 
@@ -314,7 +344,7 @@ Elle propose :
 - Des boutons de connexion GitHub, Google et CAS Paris 8.
 - Des messages explicatifs.
 - Une interface bilingue.
-- Un accès à la documentation.
+- Un accès aux trois documentations du projet.
 
 La version sur ordinateur a été vérifiée. La validation complète sur mobile reste à effectuer.
 
@@ -376,24 +406,33 @@ La version déployée sur Alwaysdata au 8 décembre 2026 comprend :
 - 21 fichiers PHP.
 - 2 fichiers CSS.
 - 1 fichier JavaScript.
+- 3 documentations Markdown.
 
-La synchronisation de cette dernière version avec le dépôt GitHub est en cours.
+Les 24 fichiers sources du backend et les trois documentations ont été publiés sur GitHub.
 
-Les configurations privées, secrets OAuth, clés API et bases SQLite confidentielles sont exclus des fichiers destinés à la publication.
+La version du backend déployée sur Alwaysdata est synchronisée avec le dépôt GitHub depuis le 8 décembre 2026.
+
+Les 21 fichiers PHP ont fait l'objet d'une vérification syntaxique sans erreur.
+
+Une vérification ciblée des fichiers destinés à la publication n'a détecté aucune valeur secrète inscrite directement dans les fichiers d'authentification contrôlés. Cette vérification ne constitue pas un audit de sécurité exhaustif.
+
+Les configurations privées, secrets OAuth, clés API et bases SQLite confidentielles sont exclus de l'archive de publication.
 
 ### Documentations
 
-Trois documentations distinctes ont été préparées :
+Trois documentations distinctes sont disponibles :
 
 | Documentation | Contenu |
 |---|---|
-| Guide utilisateur | Connexion, enquête, modèles, tâches, partenariat et collecte |
-| Documentation technique | Architecture, API, RDF, authentification, CRUD et sécurité |
-| Guide d'installation | Prérequis, configuration et déploiement |
+| [Guide utilisateur](api-v2/docs/UTILISATEUR.md) | Connexion, enquête, modèles, tâches, partenariat et collecte |
+| [Documentation technique](api-v2/docs/TECHNIQUE.md) | Architecture, API, RDF, authentification, CRUD et sécurité |
+| [Guide d'installation](api-v2/docs/INSTALLATION.md) | Prérequis, configuration et déploiement |
 
-Les trois fichiers sont créés sur Alwaysdata.
+Les trois fichiers sont publiés sur GitHub et disponibles dans le dossier [api-v2/docs](api-v2/docs/).
 
-Leur publication sur GitHub et l'ajout de leurs liens directs dans l'interface sont en cours.
+Des liens directs vers ces documentations sont intégrés dans les interfaces PHP de l'application, avec des libellés en français et en anglais.
+
+L'accessibilité des trois documentations a été vérifiée avec succès.
 
 ## 11. Exécution locale et installation
 
@@ -424,7 +463,9 @@ Les fichiers de configuration et les bases privées doivent être placés en deh
 
 L'installation locale initiale ne constitue pas à elle seule une procédure de déploiement de la V2.
 
-Une documentation d'installation distincte a été préparée pour présenter les prérequis, la configuration et le déploiement.
+Une documentation d'installation distincte est disponible pour présenter les prérequis, la configuration et le déploiement.
+
+[Consulter le guide d'installation](api-v2/docs/INSTALLATION.md)
 
 La reproductibilité complète sur un autre serveur reste à vérifier.
 
@@ -449,6 +490,7 @@ Une copie d'écran du formulaire papier correspondant à l'exercice 08 — Gathe
 | `privacy.html` | Politique de confidentialité |
 | `terms.html` | Conditions d'utilisation |
 | `api-v2/` | Code source du backend PHP |
+| `api-v2/docs/` | Documentations du projet |
 
 ### Backend V2 déployé
 
@@ -477,15 +519,15 @@ Une copie d'écran du formulaire papier correspondant à l'exercice 08 — Gathe
 | `passations.php` | Synchronisation du suivi de l'exercice |
 | `design.css` | Styles généraux de l'application |
 | `login-premium.css` | Design de l'interface d'authentification |
-| `enhancements.js` | Interactions et améliorations ergonomiques |
+| `enhancements.js` | Interactions, dictée vocale, modals et liens documentaires |
 
-### Documentation complémentaire préparée
+### Documentation complémentaire
 
 | Fichier | Rôle |
 |---|---|
-| `api-v2/docs/UTILISATEUR.md` | Guide utilisateur |
-| `api-v2/docs/TECHNIQUE.md` | Documentation technique |
-| `api-v2/docs/INSTALLATION.md` | Guide d'installation |
+| [UTILISATEUR.md](api-v2/docs/UTILISATEUR.md) | Guide utilisateur |
+| [TECHNIQUE.md](api-v2/docs/TECHNIQUE.md) | Documentation technique |
+| [INSTALLATION.md](api-v2/docs/INSTALLATION.md) | Guide d'installation |
 
 GitHub Pages ne peut pas exécuter PHP. Le backend actif reste hébergé sur Alwaysdata.
 
@@ -523,11 +565,16 @@ GitHub Pages ne peut pas exécuter PHP. Le backend actif reste hébergé sur Alw
 | Collecte des seize réponses | Test complet restant |
 | CRUD des réponses V2 | Implémenté, test complet restant |
 | Synchronisation de la passation | Implémentée, validation finale restante |
+| Relations demandées dans l'issue #15 | Implémentées et publiées, test d'interopérabilité restant |
 | Relation `artinq:produitePar` | À finaliser sans compromettre l'anonymat |
 | Publication publique sur Alwaysdata | Effectuée |
-| Trois documentations distinctes | Rédigées |
-| Publication des documentations sur GitHub | En cours |
-| Synchronisation du code source | En cours |
+| Actualisation de response.html | Effectuée |
+| Trois documentations distinctes | Rédigées et publiées |
+| Publication des documentations sur GitHub | Effectuée et vérifiée |
+| Liens directs vers les documentations | Intégrés dans les interfaces PHP |
+| Accessibilité des documentations | Vérifiée |
+| Synchronisation du code source | Effectuée |
+| Vérification syntaxique PHP | 21 fichiers sans erreur |
 | Réévaluation par les testeurs | À effectuer |
 
 ### Prise en compte des recommandations pédagogiques
@@ -539,7 +586,7 @@ Les recommandations du professeur et les retours des étudiants sont pris en com
 | Autocomplétion et ressources communes | Recherche, réutilisation et création de ressources |
 | Modals pour les traitements longs | Modal de traitement intégré et testé |
 | Affichage de l'exercice courant | Exercice 8 mis en évidence |
-| Liens vers les documentations | Trois guides préparés, publication en cours |
+| Liens vers les documentations | Trois guides publiés et accessibles |
 | Ordre des exercices | Affichage dans l'ordre naturel |
 | CRUD réservé au propriétaire | Contrôles de propriété côté serveur |
 | Dictée orale | Fonction intégrée aux champs compatibles |
@@ -547,6 +594,9 @@ Les recommandations du professeur et les retours des étudiants sont pris en com
 | Enquête commune | Récupération des enquêtes associées au participant |
 | Interface bilingue | Français et anglais |
 | Relations entre exercices | Relations RDF et mécanisme de passation |
+| Suivi de la réalisation de l'exercice | Relations `dcterms:isPartOf` et `artinq:porteSur` implémentées |
+| Accessibilité du projet | Publication sur GitHub Pages et Alwaysdata |
+| Documentation du projet | Guides utilisateur, technique et installation disponibles |
 
 ### Principales améliorations apportées
 
@@ -563,7 +613,12 @@ Les recommandations du professeur et les retours des étudiants sont pris en com
 - Modals de traitement.
 - Navigation entre les exercices.
 - Suivi de la progression.
-- Préparation de trois documentations distinctes.
+- Intégration des relations nécessaires au suivi de la passation.
+- Actualisation de la page d'accueil GitHub Pages.
+- Rédaction et publication de trois documentations distinctes.
+- Intégration des liens documentaires dans les interfaces PHP.
+- Synchronisation des fichiers sources entre Alwaysdata et GitHub.
+- Vérification syntaxique des fichiers PHP.
 
 ### Perspectives
 
@@ -575,11 +630,15 @@ Les prochaines validations concernent :
 - La confidentialité des associations entre modèles et animaux.
 - Les contrôles de propriété entre plusieurs utilisateurs.
 - La synchronisation finale de la passation.
+- La reconnaissance de l'exercice 8 comme terminé depuis les autres applications.
 - La compatibilité avec les exercices liés.
 - La finalisation de la relation `artinq:produitePar`.
 - La validation complète de l'interface sur mobile.
-- La publication des documentations et du code source actualisé.
-- La prise en compte des issues GitHub et la réévaluation du projet.
+- L'ajout des trois liens documentaires distincts sur la page d'accueil publique.
+- La vérification de la politique de confidentialité et des conditions d'utilisation.
+- La validation de la procédure d'installation sur un autre environnement.
+- Le traitement des issues GitHub après validation des corrections.
+- La réévaluation du projet.
 
 ## 15. Références
 
@@ -589,3 +648,6 @@ Les prochaines validations concernent :
 - Instance commune : https://humanum-p8.fr/omk_artificialinquiries/
 - Dépôt GitHub : https://github.com/MarouaBenjelloun/ArtificialInquiries_8
 - Application : https://marouabenjelloun.github.io/ArtificialInquiries_8/response.html
+- [Guide utilisateur](api-v2/docs/UTILISATEUR.md)
+- [Documentation technique](api-v2/docs/TECHNIQUE.md)
+- [Guide d'installation](api-v2/docs/INSTALLATION.md)
