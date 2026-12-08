@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,69 +8,297 @@
 body{font-family:Arial,sans-serif;background:#f3f5f9;color:#142744;margin:0;padding:30px}
 main{max-width:900px;margin:auto;background:white;padding:35px;border-radius:12px}
 h1,h2{color:#234574}
-p{line-height:1.7}
+p,li{line-height:1.7}
 a{color:#234574}
 hr{margin:40px 0;border:0;border-top:1px solid #ddd}
+@media(max-width:600px){
+body{padding:12px}
+main{padding:20px}
+}
 </style>
 </head>
 <body>
 <main>
+
 <a href="response.html">← Retour à l'application / Back to application</a>
 
 <h1>Politique de confidentialité</h1>
-<p>Dernière mise à jour : 4 décembre 2026</p>
+<p>Dernière mise à jour : 8 décembre 2026</p>
 
 <h2>1. Présentation</h2>
-<p>Artificial Inquiries – Gathering Evidence est une application universitaire développée dans le cadre du Master Technologies de l'Hypermédia de l'Université Paris 8.</p>
 
-<h2>2. Données utilisées</h2>
-<p>L'application utilise les informations d'identification nécessaires à la connexion, notamment les informations de profil autorisées via Google ou GitHub, ainsi que les identifiants et clés API Omeka S fournis par l'utilisateur.</p>
+<p>Artificial Inquiries – Gathering Evidence est une application universitaire développée dans le cadre du Master 2 Technologies de l'Hypermédia de l'Université Paris 8.</p>
 
-<h2>3. Utilisation des données</h2>
-<p>Les données servent à authentifier les utilisateurs, gérer les participants, les enquêtes, les modèles de langage, les tâches et les réponses collectées dans le cadre du projet universitaire.</p>
-<p>Les données obtenues via Google ne sont pas utilisées à des fins publicitaires ni vendues à des tiers.</p>
+<p>Elle permet de réaliser l'exercice 8 du projet Artificial Inquiries, consacré à la collecte et à l'évaluation anonymisée des réponses de modèles de langage.</p>
 
-<h2>4. Stockage et partage</h2>
-<p>L'application est hébergée sur GitHub Pages et Alwaysdata. Les ressources pédagogiques sont enregistrées dans la base Omeka S commune. Certaines ressources peuvent être publiques et consultables par les autres participants.</p>
-<p>Les clés API personnelles sont utilisées côté serveur pour accéder à Omeka S. Elles ne doivent pas être publiées dans les ressources pédagogiques.</p>
+<h2>2. Authentification et données utilisées</h2>
 
-<h2>5. Dictée vocale</h2>
-<p>La dictée vocale utilise les fonctionnalités de reconnaissance vocale du navigateur. Le traitement audio peut dépendre des services du fournisseur du navigateur.</p>
+<p>L'application propose quatre méthodes de connexion :</p>
 
-<h2>6. Conservation et droits</h2>
-<p>Les ressources pédagogiques peuvent être conservées dans la base commune pour les besoins du projet. Les utilisateurs peuvent demander des informations, une rectification ou une suppression de leurs données, sous réserve des contraintes pédagogiques et techniques applicables.</p>
+<ul>
+<li>Omeka S.</li>
+<li>GitHub OAuth.</li>
+<li>Google OAuth.</li>
+<li>CAS Paris 8.</li>
+</ul>
 
-<h2>7. Contact</h2>
-<p>Pour toute question concernant les données personnelles :
-<a href="mailto:maroua.bt123@gmail.com">maroua.bt123@gmail.com</a>.</p>
+<p>Selon la méthode de connexion utilisée, l'application traite les informations nécessaires à l'identification du participant, notamment son identifiant de compte, son pseudonyme, son nom ou son adresse électronique lorsque ces informations sont disponibles et autorisées.</p>
+
+<p>Les connexions GitHub, Google et CAS Paris 8 ne nécessitent pas la saisie de clés API personnelles Omeka S.</p>
+
+<p>Pour la connexion classique Omeka S, les identifiants et clés API fournis par l'utilisateur sont traités côté serveur afin de permettre les opérations autorisées.</p>
+
+<p>Les comptes associés à différents fournisseurs d'authentification ne sont pas automatiquement fusionnés.</p>
+
+<h2>3. Finalités du traitement</h2>
+
+<p>Les données sont utilisées pour les finalités suivantes :</p>
+
+<ul>
+<li>Authentifier les utilisateurs.</li>
+<li>Récupérer ou créer leur identifiant de participant.</li>
+<li>Créer, sélectionner et retrouver leurs enquêtes.</li>
+<li>Gérer les modèles de langage et les tâches.</li>
+<li>Organiser les partenariats entre participants.</li>
+<li>Collecter et gérer les réponses des modèles.</li>
+<li>Contrôler les droits de modification et de suppression.</li>
+<li>Assurer le suivi des exercices dans l'enquête commune.</li>
+</ul>
+
+<p>Les données obtenues via Google, GitHub ou CAS sont utilisées pour les fonctionnalités d'authentification et de gestion du projet universitaire. Elles ne sont ni vendues ni utilisées à des fins publicitaires par l'application.</p>
+
+<h2>4. Stockage et partage des données</h2>
+
+<p>Le point d'entrée de l'application est hébergé sur GitHub Pages. Le backend PHP est hébergé sur Alwaysdata.</p>
+
+<p>Les ressources pédagogiques sont enregistrées dans l'instance Omeka S commune du projet Artificial Inquiries :</p>
+
+<p><a href="https://humanum-p8.fr/omk_artificialinquiries/">Instance Omeka S commune</a>.</p>
+
+<p>Certaines ressources, y compris les informations associées aux participants, aux enquêtes, aux tâches et aux réponses, peuvent être publiques et consultables par d'autres utilisateurs.</p>
+
+<p>Les sélections, les partenariats, les correspondances anonymes et les informations de propriété applicative sont également gérés au moyen de bases SQLite privées.</p>
+
+<p>Les configurations privées, les clés API du serveur, les secrets OAuth et les bases SQLite confidentielles sont conservés en dehors du dossier web public et ne sont pas inclus dans les fichiers sources destinés à la publication.</p>
+
+<p>Les utilisateurs ne doivent pas enregistrer de mots de passe, de clés API, de données sensibles ou d'informations personnelles inutiles dans les ressources pédagogiques.</p>
+
+<h2>5. Confidentialité et anonymisation</h2>
+
+<p>Dans le cadre de l'exercice 8, les modèles de langage sont associés à quatre codes animaux : giraffe, sloth, dragon et turkey.</p>
+
+<p>Les correspondances entre les modèles et les codes animaux sont destinées à rester confidentielles pendant la phase d'évaluation.</p>
+
+<p>Ces correspondances sont conservées dans un espace privé et leur accès est réservé aux personnes autorisées.</p>
+
+<p>L'anonymisation des modèles ne signifie pas que l'ensemble des données personnelles des participants est anonyme.</p>
+
+<p>Les invitations de partenariat sont temporaires. Leur empreinte est conservée côté serveur afin de permettre leur validation.</p>
+
+<h2>6. Sessions et sécurité</h2>
+
+<p>L'application utilise des sessions PHP et des cookies de session nécessaires au maintien de l'authentification.</p>
+
+<p>Les mécanismes de protection comprennent notamment :</p>
+
+<ul>
+<li>La communication HTTPS.</li>
+<li>La vérification des identités externes.</li>
+<li>Les contrôles d'accès selon le rôle.</li>
+<li>Les jetons CSRF pour les opérations d'écriture.</li>
+<li>Les contrôles de propriété des ressources côté serveur.</li>
+<li>Le stockage privé des configurations sensibles.</li>
+</ul>
+
+<p>Ces mécanismes visent à protéger les données. Leur présence ne constitue pas une garantie absolue de sécurité.</p>
+
+<h2>7. Dictée vocale</h2>
+
+<p>La dictée vocale est une fonctionnalité facultative qui utilise les capacités de reconnaissance vocale du navigateur.</p>
+
+<p>Son utilisation peut nécessiter l'autorisation d'accès au microphone.</p>
+
+<p>Selon le navigateur utilisé, le traitement audio peut être effectué par les services de reconnaissance vocale de son fournisseur.</p>
+
+<p>Le texte obtenu peut être enregistré dans les ressources pédagogiques lorsque l'utilisateur valide le formulaire correspondant.</p>
+
+<h2>8. Services externes</h2>
+
+<p>L'application utilise plusieurs services externes nécessaires à son fonctionnement :</p>
+
+<ul>
+<li>GitHub et GitHub Pages.</li>
+<li>Google OAuth.</li>
+<li>CAS Paris 8.</li>
+<li>Alwaysdata.</li>
+<li>Omeka S.</li>
+<li>Les services de reconnaissance vocale du navigateur, lorsqu'ils sont utilisés.</li>
+</ul>
+
+<p>Ces services peuvent appliquer leurs propres politiques de confidentialité et conditions d'utilisation.</p>
+
+<h2>9. Conservation et droits des utilisateurs</h2>
+
+<p>Les ressources pédagogiques peuvent être conservées dans la base commune pour les besoins du projet universitaire.</p>
+
+<p>Les durées exactes de conservation et les modalités de suppression des données de la base commune doivent être définies avec les responsables du projet et de l'instance Omeka S.</p>
+
+<p>Conformément à la réglementation applicable, les utilisateurs peuvent exercer leurs droits d'accès, de rectification, d'effacement, de limitation, d'opposition et, lorsque les conditions sont réunies, de portabilité de leurs données personnelles.</p>
+
+<p>Les demandes concernant les ressources de la base commune peuvent nécessiter l'intervention de son administration.</p>
+
+<p>Les utilisateurs peuvent également introduire une réclamation auprès de la <a href="https://www.cnil.fr/">CNIL</a>.</p>
+
+<h2>10. Contact</h2>
+
+<p>Pour toute question concernant le fonctionnement de l'application ou les données personnelles traitées dans le cadre du projet :</p>
+
+<p><a href="mailto:maroua.bt123@gmail.com">maroua.bt123@gmail.com</a></p>
+
+<p>Consultez également les <a href="terms.html">conditions d'utilisation</a>.</p>
 
 <hr>
 
-<h1 lang="en">Privacy Policy</h1>
 <div lang="en">
-<p>Last updated: December 4, 2026</p>
+
+<h1>Privacy Policy</h1>
+
+<p>Last updated: December 8, 2026</p>
 
 <h2>1. About the application</h2>
-<p>Artificial Inquiries – Gathering Evidence is an academic application developed as part of the Hypermedia Technologies Master's programme at Université Paris 8.</p>
 
-<h2>2. Data used</h2>
-<p>The application uses authentication information, authorized Google or GitHub profile information, and Omeka S API credentials provided by users.</p>
+<p>Artificial Inquiries – Gathering Evidence is an academic application developed as part of the second year of the Hypermedia Technologies Master's programme at Université Paris 8.</p>
 
-<h2>3. Purpose</h2>
-<p>Data is used for authentication and management of participants, investigations, language models, tasks and collected responses. Google user data is not sold or used for advertising.</p>
+<p>It supports exercise 8 of the Artificial Inquiries project, dedicated to collecting language model responses and preparing them for blind evaluation.</p>
+
+<h2>2. Authentication and data used</h2>
+
+<p>The application provides four authentication methods:</p>
+
+<ul>
+<li>Omeka S.</li>
+<li>GitHub OAuth.</li>
+<li>Google OAuth.</li>
+<li>Paris 8 CAS.</li>
+</ul>
+
+<p>Depending on the authentication method, the application processes information necessary to identify the participant, including account identifiers, usernames, names or email addresses when available and authorized.</p>
+
+<p>GitHub, Google and Paris 8 CAS authentication do not require personal Omeka S API keys.</p>
+
+<p>For standard Omeka S authentication, user-provided identifiers and API credentials are processed server-side to perform authorized operations.</p>
+
+<p>Accounts associated with different authentication providers are not automatically merged.</p>
+
+<h2>3. Purpose of data processing</h2>
+
+<p>Data is used to:</p>
+
+<ul>
+<li>Authenticate users.</li>
+<li>Retrieve or create participant identifiers.</li>
+<li>Create, select and retrieve inquiries.</li>
+<li>Manage language models and tasks.</li>
+<li>Organize partnerships.</li>
+<li>Collect and manage model responses.</li>
+<li>Control modification and deletion permissions.</li>
+<li>Track exercise completion within the shared inquiry.</li>
+</ul>
+
+<p>Data obtained through Google, GitHub or CAS is used for authentication and academic project management. It is not sold or used for advertising by the application.</p>
 
 <h2>4. Storage and sharing</h2>
-<p>The application is hosted on GitHub Pages and Alwaysdata. Academic resources are stored in the shared Omeka S database. Some resources may be publicly accessible. Personal API credentials are used server-side and must not be published in academic resources.</p>
 
-<h2>5. Voice input</h2>
-<p>Voice recognition relies on browser features and may involve the browser provider's speech recognition services.</p>
+<p>The application entry point is hosted on GitHub Pages. The PHP backend is hosted on Alwaysdata.</p>
 
-<h2>6. Retention and user rights</h2>
-<p>Academic resources may be retained for project purposes. Users may request access, correction or deletion of their personal data, subject to applicable academic and technical requirements.</p>
+<p>Academic resources are stored in the shared Omeka S instance:</p>
 
-<h2>7. Contact</h2>
+<p><a href="https://humanum-p8.fr/omk_artificialinquiries/">Shared Omeka S instance</a>.</p>
+
+<p>Some resources, including information associated with participants, inquiries, tasks and responses, may be publicly accessible to other users.</p>
+
+<p>Selections, partnerships, anonymous mappings and application-level ownership information are also managed using private SQLite databases.</p>
+
+<p>Private configurations, server API credentials, OAuth secrets and confidential SQLite databases are stored outside the public web directory and excluded from the source files intended for publication.</p>
+
+<p>Users must not include passwords, API keys, sensitive data or unnecessary personal information in academic resources.</p>
+
+<h2>5. Confidentiality and anonymization</h2>
+
+<p>Language models are associated with four animal codes: giraffe, sloth, dragon and turkey.</p>
+
+<p>Mappings between models and animal codes are intended to remain confidential during evaluation.</p>
+
+<p>These mappings are stored privately and access is restricted to authorized users.</p>
+
+<p>Model anonymization does not mean that all participant personal data is anonymous.</p>
+
+<p>Partnership invitations are temporary. Their hashes are stored server-side for validation purposes.</p>
+
+<h2>6. Sessions and security</h2>
+
+<p>The application uses PHP sessions and session cookies required to maintain authentication.</p>
+
+<p>Security mechanisms include:</p>
+
+<ul>
+<li>HTTPS communication.</li>
+<li>External identity verification.</li>
+<li>Role-based access controls.</li>
+<li>CSRF tokens for write operations.</li>
+<li>Server-side resource ownership checks.</li>
+<li>Private storage of sensitive configurations.</li>
+</ul>
+
+<p>These mechanisms are intended to protect data but do not constitute an absolute guarantee of security.</p>
+
+<h2>7. Voice input</h2>
+
+<p>Voice input is an optional feature based on browser speech recognition capabilities.</p>
+
+<p>It may require microphone access permission.</p>
+
+<p>Depending on the browser, audio processing may involve the browser provider's speech recognition services.</p>
+
+<p>The resulting text may be stored in academic resources when the user submits the corresponding form.</p>
+
+<h2>8. External services</h2>
+
+<p>The application relies on the following external services:</p>
+
+<ul>
+<li>GitHub and GitHub Pages.</li>
+<li>Google OAuth.</li>
+<li>Paris 8 CAS.</li>
+<li>Alwaysdata.</li>
+<li>Omeka S.</li>
+<li>Browser speech recognition services, when used.</li>
+</ul>
+
+<p>These services may apply their own privacy policies and terms of use.</p>
+
+<h2>9. Retention and user rights</h2>
+
+<p>Academic resources may be retained in the shared database for university project purposes.</p>
+
+<p>Exact retention periods and deletion procedures for shared database records must be established with the project and Omeka S administrators.</p>
+
+<p>Under applicable data protection regulations, users may exercise their rights of access, rectification, erasure, restriction, objection and, where applicable, data portability.</p>
+
+<p>Requests concerning shared database resources may require assistance from the database administrators.</p>
+
+<p>Users may also lodge a complaint with the French data protection authority, <a href="https://www.cnil.fr/">CNIL</a>.</p>
+
+<h2>10. Contact</h2>
+
+<p>For questions concerning the application or personal data processed within the project:</p>
+
 <p><a href="mailto:maroua.bt123@gmail.com">maroua.bt123@gmail.com</a></p>
+
+<p>See also the <a href="terms.html">Terms of Use</a>.</p>
+
 </div>
+
 </main>
 </body>
 </html>
