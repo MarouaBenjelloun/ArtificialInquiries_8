@@ -89,7 +89,7 @@ function loadResponses($id,$partnerId,$tasks,$animals): array {
 
     foreach ($items as $item) {
 
-        if ((int)($item['o:owner']['o:id'] ?? 0)!==$partnerId
+        if (!resourceOwnedBy($item,$partnerId)
             || !linked($item,'artinq:porteSur',24)
             || !linked($item,'artinq:porteSur',$id)) {
             continue;
@@ -130,6 +130,9 @@ $partnerId = 0;
 $modelTitle = '';
 
 try {
+    if ($id <= 0) {
+        throw new RuntimeException('No active inquiry');
+    }
 
     if ($partner) {
         requirePartner($id);
@@ -433,7 +436,13 @@ section{padding:16px}
 <h1><?=tr('Collecte des réponses','Gathering Evidence')?></h1>
 <p class="muted">Artificial Inquiries — Exercice 8</p>
 
-<?php if($error): ?>
+<?php if($id <= 0): ?>
+<section>
+<h2><?=tr('Aucune enquête sélectionnée','No inquiry selected')?></h2>
+<p><?= $partner ? tr('Rejoignez ou sélectionnez une enquête dans votre espace partenaire.','Join or select an inquiry in your partner area.') : tr('Sélectionnez ou créez une enquête depuis le tableau de bord pour continuer.','Select or create an inquiry from the dashboard to continue.') ?></p>
+<p><a href="<?= $partner ? 'partenaire.php' : 'dashboard.php' ?>?lang=<?=h($lang)?>"><?= $partner ? tr('Accéder à l’espace partenaire','Open partner area') : tr('Accéder au tableau de bord','Open dashboard') ?> →</a></p>
+</section>
+<?php elseif($error): ?>
 <p class="error"><?=h($error)?></p>
 <?php endif; ?>
 
@@ -557,6 +566,6 @@ href="https://humanum-p8.fr/omk_artificialinquiries/admin/item/<?=h((int)($doc['
 <?php endif; ?>
 
 </main>
-<script src="enhancements.js?v=2" defer></script>
+<script src="enhancements.js?v=6" defer></script>
 </body>
 </html>

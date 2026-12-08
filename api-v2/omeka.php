@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/ownership.php';
+
 function omekaRequest(
     string $method,
     string $endpoint,
@@ -11,6 +13,10 @@ function omekaRequest(
 
     $identity = $_SESSION['omeka_key_identity'] ?? '';
     $credential = $_SESSION['omeka_key_credential'] ?? '';
+    if (!empty($_SESSION['direct_auth'])) {
+        $identity=$config['key_identity'];
+        $credential=$config['key_credential'];
+    }
 
     if (!$identity || !$credential) {
         throw new RuntimeException('Connexion requise.');
@@ -55,7 +61,14 @@ function omekaRequest(
         );
     }
 
-    return json_decode((string)$body, true) ?? [];
+    $result=json_decode((string)$body,true) ?? [];
+    if ($method==='POST' && $endpoint==='items' && in_array((int)($data['o:resource_class']['o:id']??0),[141,144,147,148,136],true)) {
+        $rid=(int)($result['o:id']??0);
+        if (!$rid) throw new RuntimeException('Resource creation failed');
+        $stmt=ownershipDb()->prepare('INSERT INTO resource_owners(resource_id,actor_id) VALUES (?,?)');
+        $stmt->execute([$rid,actorId()]);
+    }
+    return $result;
 }
 
 function literalValue(int $id, string $value): array {

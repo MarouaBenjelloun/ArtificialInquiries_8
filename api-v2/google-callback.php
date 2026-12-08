@@ -112,5 +112,5 @@ $_SESSION['google_pending'] = [
     'verified_at' => time()
 ];
 
-header('Location: login-omeka.php', true, 303);
-exit;
+require_once __DIR__.'/direct-auth.php';
+directLogin('google', $_SESSION['google_pending']);

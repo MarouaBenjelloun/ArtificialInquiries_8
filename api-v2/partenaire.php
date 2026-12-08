@@ -162,6 +162,7 @@ a{color:#263d66}
 </form>
 <?php else: ?>
 <p><?=tr("Selectionnez d'abord une enquete dans le tableau de bord.","Select an inquiry on the dashboard first.")?></p>
+<p><a href="dashboard.php?lang=<?=h($lang)?>"><?=tr("Accéder au tableau de bord","Open dashboard")?> →</a></p>
 <?php endif; ?>
 
 <?php if($invitation): ?>
@@ -256,6 +257,6 @@ a{color:#263d66}
 </section>
 <?php endif; ?>
 </main>
-<script src="enhancements.js?v=2" defer></script>
+<script src="enhancements.js?v=6" defer></script>
 </body>
 </html>

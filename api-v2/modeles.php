@@ -66,10 +66,20 @@ try {
         }
 
         if (($_POST['action'] ?? '') === 'select_models') {
-            saveSelectedModels(
-                $enqueteId,
-                (array)($_POST['models'] ?? [])
-            );
+            $expected = array_values(array_unique(
+                array_map('intval', (array)($_POST['models'] ?? []))
+            ));
+            saveSelectedModels($enqueteId, $expected);
+
+            $saved = selectedModelIds($enqueteId);
+            sort($expected);
+            sort($saved);
+
+            if (count($saved) !== 4 || $saved !== $expected) {
+                throw new RuntimeException('Selection not verified');
+            }
+
+            $_SESSION['models_saved'] = $enqueteId;
             header('Location: modeles.php?lang='.$lang,true,303);
             exit;
         }
@@ -77,7 +87,7 @@ try {
         if (($_POST['action'] ?? '') === 'delete_resource') {
             $rid = (int)($_POST['resource_id'] ?? 0);
             $resource = omekaRequest('GET','items/'.$rid);
-            if ((int)($resource['o:owner']['o:id'] ?? 0) !== currentUserId()
+            if (!resourceOwnedBy($resource,currentUserId())
                 || (int)($resource['o:resource_class']['o:id'] ?? 0) !== 144) {
                 throw new RuntimeException('Access denied');
             }
@@ -93,7 +103,7 @@ try {
             $editing = ($_POST['action'] ?? '') === 'update_resource';
             if ($editing) {
                 $resource = omekaRequest('GET','items/'.$editId);
-                if ((int)($resource['o:owner']['o:id'] ?? 0) !== currentUserId() || (int)($resource['o:resource_class']['o:id'] ?? 0) !== 144) throw new RuntimeException('Access denied');
+                if (!resourceOwnedBy($resource,currentUserId()) || (int)($resource['o:resource_class']['o:id'] ?? 0) !== 144) throw new RuntimeException('Access denied');
                 $guard = anonymousDb()->prepare('SELECT COUNT(*) FROM selected_models WHERE model_id=?');
                 $guard->execute([$editId]);
                 if ($guard->fetchColumn() || !empty($resource['@reverse'])) throw new RuntimeException('Resource in use');
@@ -232,8 +242,25 @@ small{color:#60728b}
 'Browse existing models or add a new LLM.'
 )?></p>
 
+<?php if(!$enqueteId): ?>
+<section><p><?=tr('Pour sélectionner vos quatre modèles, choisissez d’abord une enquête. Vous pouvez toujours consulter le catalogue.','To select your four models, choose an inquiry first. You can still browse the catalogue.')?></p>
+<a href="dashboard.php?lang=<?=h($lang)?>"><?=tr('Accéder au tableau de bord','Open dashboard')?> →</a></section>
+<?php endif; ?>
 <?php if($error): ?>
 <p class="error"><?=h($error)?></p>
+<?php endif; ?>
+
+<?php
+$modelsSaved = (int)($_SESSION['models_saved'] ?? 0);
+unset($_SESSION['models_saved']);
+?>
+<?php if(!$error && $enqueteId && $modelsSaved === $enqueteId && count($selected) === 4): ?>
+<p class="success" role="status" style="background:#e8f5ed;padding:16px;border-radius:8px;">
+<?=tr(
+'Les quatre modèles LLM ont été enregistrés avec succès pour votre enquête active.',
+'The four LLM models have been successfully saved for your active inquiry.'
+)?>
+</p>
 <?php endif; ?>
 
 <?php if($created): ?>
@@ -280,7 +307,7 @@ rows="3" maxlength="5000"></textarea>
 </details>
 </section>
 <?php if(!empty($_SESSION['resource_updated'])): unset($_SESSION['resource_updated']); ?><p class="success"><?=tr('Ressource modifiée.','Resource updated.')?></p><?php endif; ?>
-<?php foreach($models as $edit): if((int)($edit['o:id']??0)!==(int)($_GET['edit']??0) || (int)($edit['o:owner']['o:id']??0)!==currentUserId()) continue; ?>
+<?php foreach($models as $edit): if((int)($edit['o:id']??0)!==(int)($_GET['edit']??0) || !resourceOwnedBy($edit,currentUserId())) continue; ?>
 <section><h2><?=tr('Modifier ma ressource','Edit my resource')?></h2><form method="post"><input type="hidden" name="action" value="update_resource"><input type="hidden" name="resource_id" value="<?=h($edit['o:id'])?>"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf_token'])?>">
 <label><?=tr('Nom','Name')?></label><input name="name" value="<?=h(val($edit,'dcterms:title'))?>">
 <label><?=tr('Fournisseur','Provider')?></label><input name="provider" value="<?=h(val($edit,'artinq:fournisseur'))?>">
@@ -288,6 +315,39 @@ rows="3" maxlength="5000"></textarea>
 <label><?=tr('Description','Description')?></label><textarea name="description" rows="5"><?=h(val($edit,'dcterms:description'))?></textarea>
 <button type="submit"><?=tr('Enregistrer les modifications','Save changes')?></button> <a href="modeles.php?lang=<?=h($lang)?>"><?=tr('Annuler','Cancel')?></a></form></section><?php endforeach; ?>
 
+
+<?php if($enqueteId && !$error): ?>
+<section>
+<h2><?=tr('Modèles enregistrés pour votre enquête','Saved models for your inquiry')?></h2>
+
+<p><strong class="success"><?=count($selected)?>/4
+<?=tr('modèles enregistrés','saved models')?></strong></p>
+
+<?php if(!$selected): ?>
+<p><?=tr('Aucun modèle enregistré pour le moment.','No models saved yet.')?></p>
+<?php endif; ?>
+
+<div class="grid">
+<?php foreach($selected as $savedId): ?>
+<div class="model">
+<?php foreach($models as $savedModel):
+if((int)$savedModel['o:id'] !== $savedId) continue; ?>
+<h3><?=h($savedModel['o:title'])?></h3>
+<p><?=h(val($savedModel,'artinq:fournisseur'))?></p>
+<p><?=tr('Version','Version')?> :
+<?=h(val($savedModel,'artinq:version'))?></p>
+<?php endforeach; ?>
+<p class="success">✓ <?=tr('Enregistré','Saved')?></p>
+<small>Omeka S #<?=h($savedId)?></small>
+<p><a target="_blank" rel="noopener noreferrer"
+href="https://humanum-p8.fr/omk_artificialinquiries/admin/item/<?=h($savedId)?>">
+<?=tr('Consulter dans Omeka S','View in Omeka S')?> ↗
+</a></p>
+</div>
+<?php endforeach; ?>
+</div>
+</section>
+<?php endif; ?>
 
 <section>
 <h2><?=tr('Modèles disponibles','Available models')?>
@@ -314,21 +374,19 @@ value="<?=h($_SESSION['csrf_token'])?>">
 <div class="grid">
 
 <?php foreach($models as $model): ?>
-<div class="model" data-resource-id="<?=h($model['o:id'])?>">
-<?php if($enqueteId
-    && val($model,'artinq:fournisseur') !== ''
-    && val($model,'artinq:version') !== ''): ?>
+<div class="model" data-resource-id="<?=h($model['o:id'])?>" data-incomplete="<?= (val($model,'artinq:fournisseur') === '' || val($model,'artinq:version') === '') ? '1' : '0' ?>">
+<?php if($enqueteId): ?>
 <label style="cursor:pointer">
 <input type="checkbox" name="models[]"
 style="width:auto"
 value="<?=h($model['o:id'])?>"
-<?=in_array((int)$model['o:id'],$selected,true)?'checked':''?>>
+>
 <?=tr('Sélectionner','Select')?>
 </label>
 <?php endif; ?>
 
 <h3><?=h($model['o:title'] ?? '')?></h3>
-<?php if((int)($model['o:owner']['o:id']??0)===currentUserId()): ?>
+<?php if(resourceOwnedBy($model,currentUserId())): ?>
 <p><a href="modeles.php?lang=<?=h($lang)?>&amp;edit=<?=h($model['o:id'])?>"><?=tr('Modifier','Edit')?></a></p>
 <p><button type="submit" form="delete-resource" name="resource_id" value="<?=h($model['o:id'])?>" onclick="return confirm('<?=tr('Supprimer cette ressource ?','Delete this resource?')?>')"><?=tr('Supprimer','Delete')?></button></p>
 <?php endif; ?>
@@ -385,6 +443,6 @@ refreshSelection();
 <form id="delete-resource" method="post"><input type="hidden" name="action" value="delete_resource"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf_token'])?>"></form>
 </main>
 <script type="application/json" id="ai8-resources"><?=json_encode(array_values(array_map(static fn($m)=>['id'=>(int)$m['o:id'],'name'=>val($m,'dcterms:title'),'provider'=>val($m,'artinq:fournisseur'),'version'=>val($m,'artinq:version'),'description'=>val($m,'dcterms:description')],array_filter($models,static fn($m)=>!empty($m['o:is_public'])))),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE)?></script>
-<script src="enhancements.js?v=3" defer></script>
+<script src="enhancements.js?v=6" defer></script>
 </body>
 </html>

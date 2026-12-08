@@ -97,8 +97,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($userId > 0) {
             $destination=['lang'=>$_SESSION['lang']??'fr'];
             if (!empty($_SESSION['pending_enquete'])) $destination['enquete']=$_SESSION['pending_enquete'];
-            $github = $_SESSION['github_pending'] ?? null;
-            $google = $_SESSION['google_pending'] ?? null;
+            $github = null;
+            $google = null;
+            $cas = null;
+            if ($cas && time() - ($cas['verified_at'] ?? 0) > 600) {
+                $cas = null;
+            }
+
             $_SESSION = [];
             session_regenerate_id(true);
 
@@ -109,6 +114,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['google_identity'] = $google;
             }
 
+            if ($cas && !$github && !$google) {
+                $_SESSION['cas_identity'] = $cas;
+            }
             $_SESSION['omeka_authenticated'] = true;
             $_SESSION['omeka_user_id'] = $userId;
             $_SESSION['omeka_key_identity'] = $identity;
@@ -138,33 +146,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <aside class="login-intro"><div class="login-brand"><span class="login-mark">ai.</span> Artificial Inquiries</div><div><span class="login-kicker">Exercice 08</span><h1>Gathering <br><span class="login-accent">Evidence</span></h1><p>Collectez, organisez et anonymisez les réponses des modèles de langage dans une enquête collaborative.</p><div class="login-animals" aria-label="Codes anonymes"><span title="Girafe">🦒</span><span title="Paresseux">🦥</span><span title="Dragon">🐉</span><span title="Dindon">🦃</span></div></div></aside>
 <div class="login-panel"><span class="muted">Espace participant</span><h2>Bienvenue</h2><p class="muted">Connectez-vous pour accéder à vos enquêtes.</p>
 
+<?php if (isset($_GET['direct_error'])): ?><p class="error">Connexion directe impossible. Vérifiez votre participant ou réessayez.</p><?php endif; ?>
+<?php if (isset($_GET['cas_error'])): ?><p class="error">Connexion CAS impossible. Vérifiez que le service est autorisé par Paris 8.</p><?php endif; ?>
+
 <?php if ($error): ?>
 <p class="error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
-<?php if (!empty($_SESSION['github_pending'])): ?>
-<p class="verified">
-Identité GitHub vérifiée :
-<strong><?= htmlspecialchars(
-    $_SESSION['github_pending']['login'],
-    ENT_QUOTES,
-    'UTF-8'
-) ?></strong>
-</p>
-<p>Confirmez votre compte Omeka S pour accéder à vos enquêtes et aux opérations autorisées.</p>
-<?php endif; ?>
 
-<?php if (!empty($_SESSION['google_pending'])): ?>
-<p class="verified">
-Identité Google vérifiée :
-<strong><?= htmlspecialchars(
-    $_SESSION['google_pending']['email'],
-    ENT_QUOTES,
-    'UTF-8'
-) ?></strong>
-</p>
-<p>Confirmez votre compte Omeka S pour accéder à vos enquêtes et aux opérations autorisées.</p>
-<?php endif; ?>
+
+
 
 <form method="post">
 <input type="hidden" name="login_csrf"
@@ -180,12 +171,12 @@ value="<?= htmlspecialchars($_SESSION['login_csrf'], ENT_QUOTES, 'UTF-8') ?>">
 
 
 
-<div class="login-divider">Ou vérifier votre identité avec</div><div class="login-oauth">
+<div class="login-divider">Ou se connecter directement avec</div><div class="login-oauth">
 <a href="github-login.php"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.5 2.4 3.28 1.15.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.09-1.16 3.09-1.16.62 1.56.24 2.71.12 3 .72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v2.89c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>GitHub</a>
-<a href="google-login.php"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5a12.3 12.3 0 0 1-18.3-6.5H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.2H5.8a20 20 0 0 0 0 17.6Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.2A12 12 0 0 1 24 12Z"/></svg>Google</a></div>
-<p><small>GitHub et Google nécessitent aussi vos clés API Omeka S.</small></p>
+<!-- CAS EX8 --><a href="cas-login.php">CAS — Paris 8</a><a href="google-login.php"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5a12.3 12.3 0 0 1-18.3-6.5H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.2H5.8a20 20 0 0 0 0 17.6Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.2A12 12 0 0 1 24 12Z"/></svg>Google</a></div>
+<p><small>GitHub, Google et CAS permettent une connexion directe, sans clés API personnelles.</small></p>
 </div>
 </main>
-<script src="enhancements.js?v=2" defer></script>
+<script src="enhancements.js?v=6" defer></script>
 </body>
 </html>

@@ -66,6 +66,9 @@ $url = 'taches.php?lang='.$lang
     .($partnerMode ? '&role=partner' : '');
 
 try {
+    if ($id <= 0) {
+        throw new RuntimeException('No active inquiry');
+    }
     if ($partnerMode) {
         requirePartner($id);
     } else {
@@ -88,7 +91,7 @@ try {
         if (($_POST['action'] ?? '') === 'delete_resource') {
             $rid = (int)($_POST['resource_id'] ?? 0);
             $resource = omekaRequest('GET','items/'.$rid);
-            if ((int)($resource['o:owner']['o:id'] ?? 0) !== currentUserId()
+            if (!resourceOwnedBy($resource,currentUserId())
                 || (int)($resource['o:resource_class']['o:id'] ?? 0) !== 141) {
                 throw new RuntimeException('Access denied');
             }
@@ -105,7 +108,7 @@ try {
             $editing = ($_POST['action'] ?? '') === 'update_resource';
             if ($editing) {
                 $resource = omekaRequest('GET','items/'.$editId);
-                if ((int)($resource['o:owner']['o:id'] ?? 0) !== currentUserId() || (int)($resource['o:resource_class']['o:id'] ?? 0) !== 141) throw new RuntimeException('Access denied');
+                if (!resourceOwnedBy($resource,currentUserId()) || (int)($resource['o:resource_class']['o:id'] ?? 0) !== 141) throw new RuntimeException('Access denied');
                 $guard = anonymousDb()->prepare('SELECT COUNT(*) FROM selected_tasks WHERE task_id=?');
                 $guard->execute([$editId]);
                 if ($guard->fetchColumn() || !empty($resource['@reverse'])) throw new RuntimeException('Resource in use');
@@ -333,7 +336,13 @@ small{color:#63738a}
 <h1><?=tr('Tâches et consignes','Tasks and instructions')?></h1>
 <p>Exercice 8 — Gathering Evidence</p>
 
-<?php if($error): ?>
+<?php if($id <= 0): ?>
+<section>
+<h2><?=tr('Aucune enquête sélectionnée','No inquiry selected')?></h2>
+<p><?= $partnerMode ? tr('Rejoignez ou sélectionnez une enquête dans votre espace partenaire.','Join or select an inquiry in your partner area.') : tr('Sélectionnez ou créez une enquête depuis le tableau de bord pour continuer.','Select or create an inquiry from the dashboard to continue.') ?></p>
+<p><a href="<?= $partnerMode ? 'partenaire.php' : 'dashboard.php' ?>?lang=<?=h($lang)?>"><?= $partnerMode ? tr('Accéder à l’espace partenaire','Open partner area') : tr('Accéder au tableau de bord','Open dashboard') ?> →</a></p>
+</section>
+<?php elseif($error): ?>
 <p class="error"><?=h($error)?></p>
 <?php endif; ?>
 
@@ -389,13 +398,43 @@ value="<?=h($doc['o:id'])?>">
 </details>
 </section>
 <?php if(!empty($_SESSION['resource_updated'])): unset($_SESSION['resource_updated']); ?><p class="success"><?=tr('Ressource modifiée.','Resource updated.')?></p><?php endif; ?>
-<?php foreach($tasks as $edit): if((int)($edit['o:id']??0)!==(int)($_GET['edit']??0) || (int)($edit['o:owner']['o:id']??0)!==currentUserId()) continue; ?>
+<?php foreach($tasks as $edit): if((int)($edit['o:id']??0)!==(int)($_GET['edit']??0) || !resourceOwnedBy($edit,currentUserId())) continue; ?>
 <section><h2><?=tr('Modifier ma ressource','Edit my resource')?></h2><form method="post"><input type="hidden" name="action" value="update_resource"><input type="hidden" name="resource_id" value="<?=h($edit['o:id'])?>"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf_token'])?>">
 <label><?=tr('Identifiant','Identifier')?></label><input name="code" value="<?=h(taskCode($edit))?>">
 <label><?=tr('Titre','Title')?></label><input name="title" value="<?=h($edit['o:title'])?>">
 <label><?=tr('Consigne','Instructions')?></label><textarea name="instruction" rows="5"><?=h(taskInstruction($edit))?></textarea>
 <button type="submit"><?=tr('Enregistrer les modifications','Save changes')?></button> <a href="taches.php?lang=<?=h($lang)?>"><?=tr('Annuler','Cancel')?></a></form></section><?php endforeach; ?>
 
+<?php endif; ?>
+
+<?php if(!$partnerMode && count($selected)>0): ?>
+<section>
+<h2><?=tr('Tâches enregistrées','Saved tasks')?></h2>
+
+<p><strong><?=count($selected)?>/4</strong>
+<?=tr('tâches enregistrées','saved tasks')?></p>
+
+<?php foreach($tasks as $savedTask):
+if(!in_array((int)$savedTask['o:id'],$selected,true)) continue;
+?>
+<div class="task-saved" style="border:1px solid #dce3ed;border-radius:10px;padding:18px;margin:12px 0">
+
+<small><?=h(taskCode($savedTask))?></small>
+<h3><?=h($savedTask['o:title'])?></h3>
+
+<details>
+<summary><?=tr('Voir les consignes','View instructions')?></summary>
+<p class="instruction"><?=h(taskInstruction($savedTask))?></p>
+</details>
+
+<p><a target="_blank" rel="noopener noreferrer"
+href="https://humanum-p8.fr/omk_artificialinquiries/admin/item/<?=h((int)$savedTask['o:id'])?>">
+<?=tr('Consulter dans Omeka S','View in Omeka S')?> ↗
+</a></p>
+
+</div>
+<?php endforeach; ?>
+</section>
 <?php endif; ?>
 
 <section>
@@ -428,14 +467,14 @@ $eligible = !empty($task['o:is_public'])
 <label>
 <input type="checkbox" name="tasks[]"
 value="<?=h($task['o:id'])?>"
-<?=in_array((int)$task['o:id'],$selected,true)?'checked':''?>>
+>
 <?=tr('Sélectionner','Select')?>
 </label>
 <?php endif; ?>
 
 <small><?=h($code ?: '—')?></small>
 <h3><?=h($task['o:title'])?></h3>
-<?php if(!$partnerMode && (int)($task['o:owner']['o:id']??0)===currentUserId()): ?>
+<?php if(!$partnerMode && resourceOwnedBy($task,currentUserId())): ?>
 <p><a href="taches.php?lang=<?=h($lang)?>&amp;edit=<?=h($task['o:id'])?>"><?=tr('Modifier','Edit')?></a></p>
 <p><button type="submit" form="delete-resource" name="resource_id" value="<?=h($task['o:id'])?>" onclick="return confirm('<?=tr('Supprimer cette ressource ?','Delete this resource?')?>')"><?=tr('Supprimer','Delete')?></button></p>
 <?php endif; ?>
@@ -513,6 +552,6 @@ if(search){search.addEventListener('input',filterTasks);incomplete.addEventListe
 </script>
 
 <script type="application/json" id="ai8-resources"><?=json_encode(array_values(array_map(static fn($m)=>['id'=>(int)$m['o:id'],'code'=>taskCode($m),'title'=>$m['o:title']??'','instruction'=>taskInstruction($m),'documents'=>array_map(static fn($d)=>(int)($d['value_resource_id']??0),$m['artinq:aPourDocument']??[])],array_filter($tasks,static fn($m)=>!empty($m['o:is_public'])))),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE)?></script>
-<script src="enhancements.js?v=3" defer></script>
+<script src="enhancements.js?v=6" defer></script>
 </body>
 </html>

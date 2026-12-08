@@ -97,8 +97,7 @@ function synchroniserPassation(
     $existing=$matches[0] ?? null;
 
     if ($existing && (
-        (int)($existing['o:owner']['o:id'] ?? 0)
-            !==currentUserId()
+        !resourceOwnedBy($existing,currentUserId())
         || ($existing['dcterms:identifier'][0]['@value'] ?? '')
             !==$identifier
     )) {

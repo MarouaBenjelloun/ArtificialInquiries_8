@@ -12,6 +12,7 @@ session_start();
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 
+unset($_SESSION['cas_started'], $_SESSION['cas_pending']);
 $config = require '/home/maroua-artinq8/private/artinq8/google-config.php';
 
 unset(

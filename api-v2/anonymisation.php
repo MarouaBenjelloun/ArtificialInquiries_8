@@ -47,15 +47,8 @@ function anonymousDb(): PDO {
     return $db;
 }
 
-function currentUserId(): int {
-    $id = (int)($_SESSION['omeka_user_id'] ?? 0);
-
-    if (empty($_SESSION['omeka_authenticated']) || $id <= 0) {
-        throw new RuntimeException('Connexion requise.');
-    }
-
-    return $id;
-}
+require_once __DIR__.'/ownership.php';
+function currentUserId(): int { return actorId(); }
 
 function requirePartner(int $enqueteId): void {
     $db = anonymousDb();
@@ -77,25 +70,8 @@ function createInvitation(int $enqueteId): string {
     require_once __DIR__ . '/enquetes.php';
 
     $userId = currentUserId();
-    $participant = getParticipant();
-
-    $allowed = false;
-
-    foreach (getEnquetes() as $enquete) {
-        if (
-            (int)$enquete['o:id'] === $enqueteId
-            && (int)($enquete['o:owner']['o:id'] ?? 0) === $userId
-        ) {
-            $allowed = true;
-            break;
-        }
-    }
-
-    if (!$allowed) {
-        throw new RuntimeException('Enquete non autorisee.');
-    }
-
     require_once __DIR__.'/selection-modeles.php';
+    requireEnqueteOwner($enqueteId);
 
     if (count(selectedModelIds($enqueteId)) !== 4) {
         throw new RuntimeException('Four selected models required');

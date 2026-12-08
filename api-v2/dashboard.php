@@ -238,6 +238,6 @@ if ($active) {
 ?>
 
 </main>
-<script src="enhancements.js?v=2" defer></script>
+<script src="enhancements.js?v=6" defer></script>
 </body>
 </html>

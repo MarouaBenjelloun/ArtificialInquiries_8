@@ -5,14 +5,17 @@ require_once __DIR__.'/anonymisation.php';
 require_once __DIR__.'/enquetes.php';
 
 function requireEnqueteOwner(int $id): void {
-    $userId = currentUserId();
+    $userId = (int)($_SESSION['omeka_user_id']??0);
 
     getParticipant();
 
     foreach (getEnquetes() as $item) {
         if (
             (int)$item['o:id'] === $id
-            && (int)($item['o:owner']['o:id'] ?? 0) === $userId
+            && (
+                !empty($_SESSION['github_identity']) || !empty($_SESSION['google_identity']) || !empty($_SESSION['cas_identity'])
+                || (int)($item['o:owner']['o:id'] ?? 0) === $userId
+            )
         ) {
             return;
         }
@@ -67,8 +70,8 @@ function saveSelectedModels(int $id, array $models): void {
             $item['artinq:version'][0]['@value'] ?? ''
         ));
 
-        if ($name === '' || $provider === '' || $version === '') {
-            throw new RuntimeException('Incomplete model');
+        if ($name === '') {
+            throw new RuntimeException('Invalid model name');
         }
 
         $signature = strtolower($provider.'|'.$name.'|'.$version);

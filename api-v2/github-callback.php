@@ -103,5 +103,5 @@ $_SESSION['github_pending'] = [
     'verified_at' => time()
 ];
 
-header('Location: login-omeka.php', true, 303);
-exit;
+require_once __DIR__.'/direct-auth.php';
+directLogin('github', $_SESSION['github_pending']);

@@ -46,8 +46,7 @@ function ensureAnonymousCode(
     foreach ($items as $item) {
 
         if (
-            (int)($item['o:owner']['o:id'] ?? 0)
-                ===currentUserId()
+            resourceOwnedBy($item,currentUserId())
             && !empty($item['o:is_public'])
             && ($item['dcterms:identifier'][0]['@value'] ?? '')
                 ===$identifier
