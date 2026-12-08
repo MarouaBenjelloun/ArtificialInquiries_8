@@ -82,6 +82,103 @@ try {
 } catch (Throwable $e) {
     $error = 'Impossible de charger ou modifier les enquetes.';
 }
+
+$guide = null;
+
+if ($active) {
+    try {
+        require_once __DIR__.'/selection-modeles.php';
+
+        $guideId = (int)$active['o:id'];
+        $db = anonymousDb();
+
+        $modelCount = count(selectedModelIds($guideId));
+
+        $stmt = $db->prepare(
+            'SELECT COUNT(*) FROM selected_tasks WHERE enquete_id=?'
+        );
+        $stmt->execute([$guideId]);
+        $taskCount = (int)$stmt->fetchColumn();
+
+        $stmt = $db->prepare(
+            'SELECT partner_user_id, expires_at
+             FROM partnerships WHERE enquete_id=?'
+        );
+        $stmt->execute([$guideId]);
+        $partnership = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        $accepted = !empty($partnership['partner_user_id']);
+        $invited = $accepted || (
+            $partnership &&
+            (int)$partnership['expires_at'] > time()
+        );
+
+        $stmt = $db->prepare(
+            'SELECT COUNT(*) FROM assignments WHERE enquete_id=?'
+        );
+        $stmt->execute([$guideId]);
+        $assignmentCount = (int)$stmt->fetchColumn();
+
+        $guide = [
+            [
+                tr('Sélectionner les modèles LLM','Select language models'),
+                tr('Choisissez et enregistrez quatre modèles de langage.','Choose and save four language models.'),
+                tr('Mes modèles','My models'),
+                'modeles.php',
+                $modelCount === 4,
+                $modelCount.'/4'
+            ],
+            [
+                tr('Sélectionner les tâches','Select tasks'),
+                tr('Choisissez et enregistrez les quatre tâches à réaliser.','Choose and save the four tasks to perform.'),
+                tr('Mes tâches','My tasks'),
+                'taches.php',
+                $taskCount === 4,
+                $taskCount.'/4'
+            ],
+            [
+                tr('Inviter un partenaire','Invite a partner'),
+                tr('Générez un code et transmettez-le à votre partenaire.','Generate an invitation code and share it with your partner.'),
+                tr('Espace partenaire','Partner area'),
+                'partenaire.php',
+                $accepted,
+                $accepted
+                    ? tr('Invitation acceptée','Invitation accepted')
+                    : ($invited
+                        ? tr('Invitation envoyée ou disponible','Invitation pending')
+                        : tr('Invitation à créer','Invitation required'))
+            ],
+            [
+                tr('Anonymisation des modèles','Model anonymization'),
+                tr('Votre partenaire associe confidentiellement les quatre modèles aux animaux.','Your partner confidentially assigns the four models to animal codes.'),
+                tr('Suivre le partenariat','View partnership'),
+                'partenaire.php',
+                $accepted && $assignmentCount === 4,
+                $assignmentCount.'/4'
+            ],
+            [
+                tr('Collecte des réponses','Response collection'),
+                tr('Votre partenaire enregistre les seize réponses. Vous pouvez consulter leur progression.','Your partner saves all sixteen responses. You can monitor progress.'),
+                tr('Consulter la collecte','View collection'),
+                'collecte.php',
+                false,
+                tr('Voir la progression réelle','View actual progress')
+            ],
+            [
+                tr('Validation de l’exercice','Exercise completion'),
+                tr('Après enregistrement et synchronisation des seize réponses, la page de collecte confirme la fin de l’exercice.','After all sixteen responses are saved and synchronized, the collection page confirms completion.'),
+                tr('Vérifier la validation','Check completion'),
+                'collecte.php',
+                false,
+                tr('Validation dans la collecte','Confirmed on collection page')
+            ]
+        ];
+
+    } catch (Throwable $e) {
+        $guide = null;
+    }
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="<?= h($lang) ?>">
@@ -114,6 +211,39 @@ form.fields{display:flex;gap:10px;margin:12px 0}
 form.fields{flex-direction:column}
 h1{font-size:25px}
 }
+
+.guide-step{
+display:flex;align-items:flex-start;gap:14px;
+border:1px solid #e0e5ec;border-radius:12px;
+padding:18px;margin:12px 0;background:#fff
+}
+.guide-number{
+flex:0 0 34px;width:34px;height:34px;
+border-radius:50%;display:grid;place-items:center;
+background:#edf1f7;color:#244775;font-weight:bold
+}
+.guide-content{flex:1;min-width:0}
+.guide-content h3{margin:4px 0 8px;font-size:16px}
+.guide-content p{margin:6px 0;font-size:14px}
+.guide-content small{color:#64748b}
+.guide-done{border-color:#b9ddc9}
+.guide-done .guide-number{background:#e2f4e9;color:#166534}
+.guide-current{border:2px solid #244775;background:#f5f8fc}
+.guide-current .guide-number{background:#244775;color:white}
+.guide-status{font-size:12px;color:#64748b}
+.guide-done .guide-status{color:#166534}
+.guide-link{
+display:inline-block;text-decoration:none;
+padding:10px 15px;border-radius:8px;
+background:#eef2f7;color:#244775;font-weight:bold
+}
+.guide-primary{background:#244775;color:white}
+@media(max-width:600px){
+.guide-step{flex-wrap:wrap;padding:14px;gap:10px}
+.guide-status{margin-left:44px}
+.guide-content{flex-basis:calc(100% - 44px)}
+}
+
 </style>
 <link rel="stylesheet" href="design.css?v=4">
 </head>
@@ -123,7 +253,7 @@ h1{font-size:25px}
 <a href="taches.php?lang=<?= h($_SESSION['lang'] ?? 'fr') ?>"><span class="ai-nav-icon">☷</span><?= h(tr('Tâches et consignes','Tasks and instructions')) ?></a>
 <a href="partenaire.php?lang=<?= h($_SESSION['lang'] ?? 'fr') ?>"><span class="ai-nav-icon">◎</span><?= h(tr('Espace partenaire','Partner area')) ?></a>
 <a href="collecte.php?lang=<?= h($_SESSION['lang'] ?? 'fr') ?>"><span class="ai-nav-icon">▤</span><?= h(tr('Collecte des réponses','Response collection')) ?></a>
-</nav><div class="ai-side-foot">🦒 &nbsp; 🦥 &nbsp; 🐉 &nbsp; 🦃<p>4 × 4 · 16</p></div></aside>
+</nav><div class="ai-side-foot"><p>Gathering Evidence · 08</p></div></aside>
 
 <header>
 <strong>Artificial Inquiries</strong><nav><a href="dashboard.php?lang=fr">FR</a> · <a href="dashboard.php?lang=en">EN</a></nav>
@@ -217,50 +347,106 @@ placeholder="<?= h(tr("Nom de la nouvelle enquete","New inquiry name")) ?>" requ
 <?php endif; ?>
 </section>
 
-<?php if ($active): ?>
-<section class="card">
-<h2><?= h(tr("Collecte des reponses","Response collection")) ?></h2>
-<p class="muted"><?= h(tr("Quatre modeles, quatre taches, seize reponses attendues.","Four models, four tasks, sixteen expected responses.")) ?></p>
 
-<div class="animals">
-<?php foreach ([
-    'giraffe'=>'🦒',
-    'sloth'=>'🦥',
-    'dragon'=>'🐉',
-    'turkey'=>'🦃'
-] as $name => $emoji): ?>
-<a class="animal"
-href="collecte.php?lang=<?= h($lang) ?>&amp;animal=<?= h($name) ?>"
-style="text-decoration:none;color:inherit;background:white">
-<div class="emoji"><?= $emoji ?></div>
-<p><?= h($lang==='en'?ucfirst($name):['giraffe'=>'Girafe','sloth'=>'Paresseux','dragon'=>'Dragon','turkey'=>'Dindon'][$name]) ?></p>
-<small><?= h(tr("Consulter les réponses →","View responses →")) ?></small>
-</a>
-<?php endforeach; ?>
+<section class="card">
+<h2><?=h(tr('Réaliser mon exercice','Complete my exercise'))?></h2>
+
+<p class="muted"><?=h(tr(
+    'Suivez les étapes dans l’ordre. Votre progression est conservée lorsque vous quittez l’application.',
+    'Follow the steps in order. Your progress is saved when you leave the application.'
+))?></p>
+
+<div class="guide-step <?=$active?'guide-done':'guide-current'?>">
+    <span class="guide-number">1</span>
+    <div class="guide-content">
+        <h3><?=h(tr('Choisir ou créer une enquête','Choose or create an inquiry'))?></h3>
+        <p><?=h($active
+            ? $active['o:title']
+            : tr('Utilisez le formulaire ci-dessus pour commencer.','Use the form above to get started.'))?></p>
+        <small><?=h($active
+            ? tr('Terminé','Completed')
+            : tr('À faire maintenant','Next action'))?></small>
+    </div>
 </div>
 
-<p><a href="collecte.php?lang=<?= h($lang) ?>"><?= h(tr("Consulter la progression de la collecte","View collection progress")) ?></a></p>
-</section>
+<?php if($active && $guide !== null): ?>
+
+<?php $nextFound=false; ?>
+
+<?php foreach($guide as $i=>$step): ?>
+
+<?php
+$isDone=$step[4];
+$isNext=!$isDone && !$nextFound;
+
+if($isNext) $nextFound=true;
+?>
+
+<div class="guide-step <?=$isDone?'guide-done':($isNext?'guide-current':'guide-later')?>">
+
+<span class="guide-number"><?=$i+2?></span>
+
+<div class="guide-content">
+
+<h3><?=h($step[0])?></h3>
+
+<p><?=h($step[1])?></p>
+
+<small><?=h($step[5])?></small>
+
+<?php if($isDone || $isNext || $i>=4): ?>
+
+<p>
+<a class="guide-link <?=$isNext?'guide-primary':''?>"
+href="<?=h($step[3])?>?lang=<?=h($lang)?>">
+<?=h($step[2])?> →
+</a>
+</p>
+
 <?php endif; ?>
 
-
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0">
-    <a href="partenaire.php?lang=<?= h($lang) ?>"
-       style="display:inline-block;background:#263d66;color:white;padding:12px 20px;border-radius:8px;text-decoration:none">
-       <?= h(tr("Anonymisation des modèles — Espace partenaire","Model anonymization — Partner area")) ?>
-    </a>
-
-<a href="modeles.php?lang=<?= h($lang) ?>"
-style="display:inline-block;background:#244775;color:white;padding:12px 20px;border-radius:8px;text-decoration:none">
-<?= h(tr("Gestion des LLM — Ajouter et consulter","Manage language models")) ?>
-</a>
-
-<a href="taches.php?lang=<?= h($lang) ?>"
-style="display:inline-block;background:#244775;color:white;padding:12px 20px;border-radius:8px;text-decoration:none">
-<?= h(tr("Gestion des tâches et des consignes","Manage tasks and instructions")) ?>
-</a>
 </div>
 
+<span class="guide-status">
+
+<?=h($isDone
+    ? tr('Terminé','Completed')
+    : ($isNext
+        ? tr('Étape actuelle','Current step')
+        : tr('À venir','Upcoming')))?>
+
+</span>
+
+</div>
+
+<?php endforeach; ?>
+
+<?php elseif($active): ?>
+
+<p class="muted"><?=h(tr(
+    'La progression détaillée est temporairement indisponible. Vous pouvez continuer depuis le menu latéral.',
+    'Detailed progress is temporarily unavailable. You can continue using the sidebar.'
+))?></p>
+
+<?php endif; ?>
+
+</section>
+
+<section class="card">
+
+<h2><?=h(tr('Vous êtes partenaire ?','Are you a partner?'))?></h2>
+
+<p><?=h(tr(
+    'Si un participant vous a transmis un code d’invitation, rejoignez son enquête depuis votre espace partenaire.',
+    'If a participant shared an invitation code with you, join their inquiry from the partner area.'
+))?></p>
+
+<a class="guide-link"
+href="partenaire.php?lang=<?=h($lang)?>">
+<?=h(tr('Rejoindre une enquête','Join an inquiry'))?> →
+</a>
+
+</section>
 
 <?php
 if ($active) {
