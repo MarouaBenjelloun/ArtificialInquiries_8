@@ -377,6 +377,69 @@ foreach ($responses as $group) {
     $total+=count($group);
 }
 
+$exerciseCompleted = false;
+
+if ($authorized && $ready && $total === 16 && !$error) {
+    try {
+        $items = allItems([
+            'resource_class_id' => 136,
+            'property' => [
+                [
+                    'property' => 33,
+                    'type' => 'res',
+                    'text' => $id
+                ]
+            ]
+        ]);
+
+        $expectedIds = [];
+
+        foreach ($responses as $group) {
+            foreach ($group as $response) {
+                $rid = (int)($response['o:id'] ?? 0);
+                if ($rid > 0) {
+                    $expectedIds[] = $rid;
+                }
+            }
+        }
+
+        sort($expectedIds);
+
+        $matches = [];
+
+        foreach ($items as $item) {
+            if (
+                passationLien($item, 'dcterms:isPartOf', $id)
+                && passationLien($item, 'artinq:porteSur', 24)
+                && ($item['dcterms:identifier'][0]['@value'] ?? '')
+                    === 'EX8-PASSATION-'.$id
+            ) {
+                $matches[] = $item;
+            }
+        }
+
+        if (count($matches) === 1) {
+            $item = $matches[0];
+            $linkedIds = [];
+
+            foreach ($item['artinq:aPourReponse'] ?? [] as $value) {
+                $linkedIds[] = (int)($value['value_resource_id'] ?? 0);
+            }
+
+            sort($linkedIds);
+
+            $exerciseCompleted =
+                ($item['artinq:statut'][0]['@value'] ?? '') === 'completed'
+                && count(array_unique($expectedIds)) === 16
+                && $linkedIds === $expectedIds
+                && empty($_SESSION['passation_warning'][$id]);
+        }
+
+    } catch (Throwable $e) {
+        $exerciseCompleted = false;
+    }
+}
+
 $notice=$_SESSION['collection_notice'] ?? '';
 unset($_SESSION['collection_notice']);
 ?>
@@ -461,6 +524,60 @@ section{padding:16px}
 <strong><?=h($total)?>/16</strong>
 <progress value="<?=h($total)?>" max="16"></progress>
 </section>
+
+<?php if($exerciseCompleted): ?>
+
+<section style="background:#f0faf4;border:1px solid #b7dfc8;text-align:center;padding:30px 20px;">
+
+<div style="font-size:38px;color:#167047;" aria-hidden="true">✓</div>
+
+<h2 style="color:#167047;margin:10px 0;">
+<?=h(tr('Félicitations !','Congratulations!'))?>
+</h2>
+
+<p style="font-size:18px;font-weight:bold;">
+<?=h(tr(
+    'Vous avez terminé l’exercice 8 – Gathering Evidence.',
+    'You have completed Exercise 8 – Gathering Evidence.'
+))?>
+</p>
+
+<p style="font-size:26px;font-weight:bold;color:#167047;">
+<?=h(tr('16/16 réponses','16/16 responses'))?>
+</p>
+
+<p>
+<?=h(tr(
+    'Toutes les réponses ont été enregistrées avec succès dans Omeka S et le suivi de votre enquête a été mis à jour.',
+    'All responses have been successfully saved in Omeka S and your inquiry progress has been updated.'
+))?>
+</p>
+
+<a href="<?= $partner ? 'partenaire.php' : 'dashboard.php' ?>?lang=<?=h($lang)?><?= $partner ? '' : '&amp;enquete='.(int)$id ?>"
+style="display:inline-block;background:#244775;color:white;padding:13px 22px;border-radius:8px;margin-top:12px;font-weight:bold;">
+
+<?=h($partner
+    ? tr('Retour à l’espace partenaire','Return to partner area')
+    : tr('Retour à mon enquête','Return to my inquiry'))?>
+
+</a>
+
+</section>
+
+<?php elseif($ready && $total === 16 && !$error): ?>
+
+<section>
+<p>
+<?=h(tr(
+    'Les 16 réponses sont enregistrées. La validation finale du suivi reste à confirmer.',
+    'All 16 responses are saved. Final progress validation is still pending.'
+))?>
+</p>
+</section>
+
+<?php endif; ?>
+
+
 
 <?php if($partner && $ready): ?>
 <?php if(!empty($_SESSION['passation_warning'][$id])): ?>
