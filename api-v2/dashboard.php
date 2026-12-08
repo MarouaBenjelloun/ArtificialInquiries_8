@@ -144,8 +144,42 @@ value="<?= h($_SESSION['csrf_token']) ?>">
 <?php endif; ?>
 
 <section class="card">
-<p class="success"><?= h(tr("Participant connecte","Signed-in participant")) ?></p>
-<p><?= h($participant['o:title'] ?? '') ?><?php if (!empty($participant['o:id'])): ?> — <?= h(tr('Identifiant participant','Participant ID')) ?> #<?= (int)$participant['o:id'] ?><?php endif; ?></p>
+<?php
+$displayName = trim((string)($participant['artinq:pseudo'][0]['@value'] ?? ''));
+
+if ($displayName === '') {
+    $displayName = trim((string)($participant['o:title'] ?? ''));
+}
+
+if (ctype_digit($displayName)) {
+    $displayName = '';
+}
+
+$provider = $participant['artinq:service'][0]['@value'] ?? '';
+?>
+
+<h2 style="margin-bottom:8px;">
+    <?= h($displayName !== ''
+        ? tr('Bienvenue, ', 'Welcome, ') . $displayName . ' !'
+        : tr('Bienvenue !', 'Welcome!')) ?>
+</h2>
+
+<p class="success">
+    <?= h(tr(
+        'Vous êtes dans votre espace participant.',
+        'You are signed in to your participant workspace.'
+    )) ?>
+</p>
+
+<p style="font-size:13px;opacity:.75;">
+    <?php if (!empty($participant['o:id'])): ?>
+        <?= h(tr('Identifiant participant','Participant ID')) ?>
+        #<?= (int)$participant['o:id'] ?>
+    <?php endif; ?>
+    <?php if ($provider !== ''): ?>
+        · <?= h($provider) ?>
+    <?php endif; ?>
+</p>
 
 <h2><?= h(tr("Mon enquete","My inquiry")) ?></h2>
 
